@@ -19,9 +19,9 @@ published with credit to you, unless you'd rather stay anonymous.
 
 ## Supported versions
 
-Only the latest release on the Visual Studio Marketplace gets security fixes.
-Visual Studio updates extensions automatically unless that's switched off, so please
-update before reporting.
+Only the latest release gets security fixes. Visual Studio updates Marketplace
+installs automatically unless that's switched off. If you installed the VSIX from
+this repository, download the [latest release](../../releases/latest) before reporting.
 
 ## Scope
 
