@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in ShinyClaude isn't working as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Issues here are **public**, so leave out
+        anything private (code, paths, account details) you don't want the world to see.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a solution...
+        2. In the chat, ...
+        3. See ...
+  - type: input
+    id: shinyclaude-version
+    attributes:
+      label: ShinyClaude version
+      description: "⚙ ▸ About, or Extensions ▸ Manage Extensions ▸ Installed."
+      placeholder: "1.0.40"
+    validations:
+      required: true
+  - type: input
+    id: vs-version
+    attributes:
+      label: Visual Studio version
+      description: "Help ▸ About Microsoft Visual Studio."
+      placeholder: "Visual Studio 2022 17.14.x Professional"
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: Claude Code CLI version
+      description: "Run `claude --version` in a terminal."
+  - type: textarea
+    id: log
+    attributes:
+      label: Mechanic's log
+      description: |
+        ⚙ ▸ About ▸ Mechanic's log ▸ Copy, soon after the problem. It has no message text,
+        but it does have folder paths, session ids and tab settings. Read it over before posting.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Paste or drag images here if they help.

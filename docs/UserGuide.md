@@ -1,0 +1,550 @@
+# Shiny Claude — User Guide
+
+Shiny Claude puts Claude Code inside Visual Studio as a chat window. You ask in plain words, Claude reads and changes your code, and you stay in charge of what it's allowed to do.
+
+> **Tip:** Every picture in this guide is the real chat window. Your colours may differ if you picked another theme.
+
+## Getting started
+
+**Open the chat:** in Visual Studio, go to **View ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** and then **L** (see [Keyboard shortcuts](#keyboard-shortcuts)). The first time, it opens as a tab beside Solution Explorer; like any tool window, you can dock it anywhere.
+
+**Sign in the first time:** if Claude Code isn't signed in on this computer, the chat shows a **No ship's papers** card.
+
+1. Pick **Claude subscription** (Pro, Max, Team or Enterprise) or **Anthropic Console** (pay-as-you-go API).
+2. Click **Sign in**. A small terminal opens and your browser asks you to approve.
+3. When the terminal says you're signed in, close it. Every tab uses the same sign-in.
+
+**Which folder does Claude work in?** The folder of the open solution. If the chat opened before the solution finished loading, it moves to the solution folder by itself.
+
+## A quick tour
+
+![The chat window](screenshots/overview.png "The chat window")
+
+- **Tabs** (top left): each tab is its own conversation. **+** opens another one.
+- **Folder** (top right): where this tab's Claude is working.
+- **Hold**: how full this conversation is (Claude's memory); click it to make room (see [Hold](#how-full-is-claudes-memory-hold)).
+- **Fuel**: how much of your Claude plan's usage limits you've used; click it for your account and the limits. With an API key it shows the session cost instead.
+- **⋯ Captain's orders**: things you can do with this tab (new conversation, clear screen, code changes, old conversations, terminal, find).
+- **The speaker**: sound effects on or off with one click. Sound starts off (the speaker is struck through); click it to turn sound on, and it stays on from then on.
+- **⚙ Ship's systems**: settings.
+- **The pill** (above the message box): what Claude is doing right now. While it works there's a **■ Full stop** button on it. When Claude needs an answer from you it says **Captain, need your say-so** and what for (a permission, a question, a plan); click it to go to the card.
+- **The message box**, and under it the **console strip**: the paper clip to attach a picture, **Cargo** (send things from Visual Studio), **btw** (a side question), **Model**, **Effort**, **Perms** and **Send**.
+
+## Chatting with Claude
+
+- Type in the message box and press **Enter** to send. **Shift+Enter** starts a new line.
+- You can send another message while Claude is still working; it waits its turn (see **Standing by** below).
+- To stop Claude, click **■ Full stop** on the pill or press **Shift+Esc**.
+- When a reply finishes you'll see **✳ Landed in 48s · 1.8k tokens · Mon 26 Oct, 07:42** under it: how long it took, and when it landed (in your Windows date and time format). A stopped reply says **■ Full stop after …** instead, and one that failed says **✗ Crash landing (Turn failed) after …**, with the reason in red above it.
+- If Claude Code can't get through to Claude (no connection, or the service is busy), the pill says **Cortex is jammed** with the attempt number and when it tries again. It keeps trying by itself.
+- The chat follows the newest line while Claude writes. Scroll up to read something and it stays put; **↓ New waves (Jump to latest)** takes you back down.
+- Closing a tab, **Fresh start** or `/clear` while Claude is working asks first. Typing `/cl` and pressing **Enter** fills in `/clear` rather than running it: type it out in full, or click it in the list, to start over.
+
+**Standing by (messages that wait their turn).** A message you send while Claude is working waits in a **Standing by** strip over the message box until Claude reads it: between two of its steps, or when it finishes what it's doing. Then it moves into the conversation, where Claude took it in. Until then you can still change your mind: **✎** puts it back in the message box to edit, **×** withdraws it. If it's too late (Claude has just read it), the chat says so. If the tab's Claude stops before it reads them (it crashed, or you started over), waiting messages come back in the message box. **■ Full stop** leaves them waiting: they go next.
+
+![Two messages waiting their turn](screenshots/queue.png "Standing by: messages Claude hasn't read yet")
+
+**Second thoughts (edit your last message).** Once Claude has answered, your last message has a small **✎ Edit**. It takes that message back, together with everything Claude said and did after it, and puts the message back in the box so you can change it and send it again. Claude forgets the old version as if you'd never sent it. It asks first. Files Claude changed stay as they are: use **Ship's log** or **Rewind code to here** to put those back. It works on a conversation you've reopened too. Both switches are in ⚙.
+
+**The message box grows as you type.** Drag its top edge to make it bigger or smaller (it remembers). Double-click the edge to put it back to normal.
+
+![Writing a longer message](screenshots/composer.png "The message box grows with your text")
+
+**Bring back an earlier message:** with the box empty, press **↑**. Keep pressing to go further back, **↓** to come forward again.
+
+**Each tab keeps its own draft.** Half-written text (and attached images) stay with their tab when you switch away.
+
+**Pictures:** click the paper clip, paste a screenshot straight into the box (**Ctrl+V**), or drag an image file onto the chat.
+
+**By the way…** to ask something quick while Claude is busy, without adding it to the conversation, click **btw** under the message box (or type `/btw`). The box turns violet. Type your question and press **Enter**. The answer appears in a panel above the box, Claude keeps working on the main job, and nothing is saved. Claude can't use tools for these, so it answers from what's already in the conversation, and it keeps its thinking short so the answer comes quickly. Until it does, the panel shows how long it's been and roughly how much Claude has thought so far. A new question replaces one that's still being answered, and the panel says so. Press **Esc** or click **btw** again to go back to a normal message, and **Esc** again (or **×**) to close the answer. `/btw your question` asks in one go.
+
+**Long jobs:** if a reply takes more than 20 seconds, Wash's dinosaurs come out for a stroll along the bottom of the chat. They leave when the answer lands.
+
+![The dinosaurs during a long reply](screenshots/dinos.png "Still working…")
+
+## Telling Claude which files to look at
+
+### @ mentions
+
+Type **@** and part of a file name. A list of matching files from your project appears. Use **↑ ↓** to pick one and **Tab** or **Enter** to put it in your message. Claude reads those files with your question.
+
+![Picking a file with @](screenshots/mention.png "Type @ and part of a name")
+
+### Drag and drop
+
+Drag files or folders from Windows Explorer onto the chat. Pictures are attached; other files are added to your message as @ mentions. A link dragged from your browser goes into the message box.
+
+![Dropping files on the chat](screenshots/drop.png "Drop files anywhere on the chat")
+
+### Cargo (Send to)
+
+The **Cargo** button sends things from Visual Studio:
+
+| Item | What it does |
+|---|---|
+| **File location + selection** | Adds the file you're in (and the selected lines) to your message. |
+| **Build errors** | Sends the errors from the Error List and asks Claude to fix them. |
+| **Output window** | Adds the text you selected in the Output window (or its last lines) to your message. |
+| **Pending changes (review)** | Asks Claude to review everything you haven't committed yet (git or SVN). |
+| **Debugger exception** | When you're stopped on an exception, sends it with the stack trace. |
+
+![The Cargo menu](screenshots/cargo.png "Cargo: send things from Visual Studio")
+
+The same items are on the code editor's right-click menu: **Send to Shiny Claude ▸ …**. **File location + selection** has a key of its own too: **Ctrl+\\**, then **F**.
+
+With no tab open, Send to opens one first. **Build errors**, **Pending changes** and **Debugger exception** go to Claude straight away; while the tab's conversation is in the terminal (**Engine room**), they wait and go once you're back in the chat.
+
+### From Solution Explorer
+
+Right-click any file, folder, project, solution folder or the solution itself (or several at once) and choose **Send to Shiny Claude**. They're added to your message as @ mentions.
+
+## Visual Studio's editor and builds
+
+Nothing from the editor goes with your messages unless you send it: to show Claude a file or the lines you've selected, use **Cargo ▸ File location + selection** (or **Ctrl+\\, F**).
+
+### Unsaved files (Batten down)
+
+Claude reads files from disk, not from Visual Studio's editor, so changes you haven't saved are invisible to it. **⚙ ▸ Visual Studio ▸ Batten down (Save before send)** decides what happens when you send a message while files in the tab's folder (or its Cargo bays) have unsaved changes:
+
+- **Ask**, to begin with: a **Loose cargo** strip above the message box names the files. **Save and send** saves them first, **Send as is** sends without saving, and **×** or **Esc** keeps the message in the box.
+- **Save**: they're saved every time, without asking. A line in the chat says which ones.
+- **Off**: nothing is saved or asked.
+
+![Batten down asking about unsaved files](screenshots/battendown.png "Loose cargo: files with unsaved changes")
+
+![Batten down and Hull breach alarm in the settings](screenshots/editorrows.png "⚙ ▸ Visual Studio: the editor's settings")
+
+### When a build fails
+
+When a build fails and the tab in front isn't busy, a **Hull breach** card offers the errors to Claude. **Send 3 build errors to Claude** sends what's in the Error List, as **Cargo ▸ Build errors** does; **Not now** folds the card away. If the next build goes through, the card folds by itself. **⚙ ▸ Visual Studio ▸ Hull breach alarm (Build failures)** switches the cards off.
+
+![A failed build, offered to Claude](screenshots/buildcard.png "Hull breach: a failed build's errors, one click from Claude")
+
+## Reading Claude's replies
+
+**File names are links.** When Claude mentions a file, like `OrderService.cs:42`, click it to open the file in Visual Studio at that line. A path in `code` style is a link when it's the whole of the code.
+
+**Web links open in your browser**, and the chat stays where it is. A picture from the web isn't loaded into the chat: it shows as a link with a picture icon and the site's name, and opens in your browser when you click it.
+
+![File names and web links in a reply](screenshots/links.png "Click a file name to open it in Visual Studio; web links open in your browser")
+
+- **Tool rows** show what Claude did: a spyglass for Grep, a cargo manifest for Read, Kaylee's wrench for Edit, the little Serenity for Bash (on its permission prompt too), and so on. Calls that come one after another share a panel, a row each; something else in between (a reply, thinking, a question) starts a new panel. Several calls of the same tool in a row fold into one line, like **Read · 3 files · OrderValidator.cs, OrderService.cs, …**; click it to see each one. Click a row to see the details.
+- A row is quiet once its call has gone through. A spinning ring means it's still running; a red ring and a red edge mean it failed (it stays folded like the others). A row appears as soon as Claude starts the call, so a long file write shows before it's finished.
+
+![Tool rows](screenshots/toolrows.png "A panel per run of calls: three Reads folded into one line (opened here), and a failed Edit")
+
+- **Code blocks** have a **Copy** button in the corner.
+- **Thinking** rows are open, however long they get, because Claude Code sends Claude's notes between steps as thinking. Click a thinking row's heading to fold it.
+
+### Find in chat
+
+Press **Ctrl+F** (or **⋯ ▸ Search the logs**) and type. Every match is highlighted, in folded cards too (going to one opens its card). **Enter** goes to the next one, **Shift+Enter** to the previous one, **Esc** closes the search.
+
+![Finding text in the chat](screenshots/find.png "Ctrl+F finds text in this tab")
+
+### The duty roster (Claude's task list)
+
+On a bigger job Claude can keep a task list as it goes. While it works, the list is pinned above the message box as the **Duty roster**: a ticked ring for done, a half-filled ring for the one Claude is on now (worded as it's going, like "Running the tests"), a dashed ring for still to do, and "Tasks 2/5 done" in the header.
+
+- Click the header to fold the list to that one line. It stays folded, in every tab, until you open it again.
+- It goes away when the reply lands. If there's work left on the list, it's back with your next message; a list that's all done is put away.
+- **⚙ ▸ Chat ▸ Duty roster** switches it off.
+
+![The duty roster above the message box, and a crew report in an Agent card](screenshots/roster.png "Duty roster: what Claude is on now. Crew report: what its helper agent did")
+
+Claude Code decides whether Claude keeps a list. Measured on Claude Code 2.1.310: the 4.x models (Sonnet 4.6, Opus 4.7, Haiku 4.5) have the task tools; the 5.x models don't, unless you add `"CLAUDE_CODE_ENABLE_TODO_TOOLS": "true"` to the `env` block of Claude Code's settings (`%USERPROFILE%\.claude\settings.json`, for example), or set that environment variable before Visual Studio starts. A change reaches each tab when its Claude next starts.
+
+### Crew reports (what a helper agent is doing)
+
+When Claude sends a helper agent off on part of the job (an **Agent** row), the row shows the agent's own tool calls as it makes them: a spinning ring while one runs, a red ring if it fails, nothing once it's done. While the row is folded, its header says which call is running now and how many so far, like **Read · 3 calls**; open the card for the list and the tokens the agent has used. An agent working in the background keeps reporting into its card after the reply has landed. **⚙ ▸ Chat ▸ Crew reports** hides them.
+
+## When Claude asks you something
+
+**Permission prompts.** Before Claude runs a command or changes a file (depending on your Perms setting), it asks. Click **Allow** or **Deny**.
+
+- **Always allow** shows when Claude Code can remember your answer. The line above the buttons says what it keeps: for example the rule `Bash(dotnet test *)` saved for this project (in `.claude\settings.local.json`), or Perms switched to **Kaylee's got it** (Accept Edits) for this session. Claude won't ask about calls like that one again, so there's no need to switch Perms to **Off the grid** (Bypass) to stop the questions. A rule or folder kept "for this session" lasts until the tab's Claude Code starts again (after the terminal, for example); then it asks once more.
+- **Deny with reason…** opens a box: say why not, or what Claude should do instead, and press **Enter** (**Esc** closes the box). Claude gets your words as the answer and carries on from there. A reason typed in the box goes with **Deny** too.
+- **View diff** (when Claude wants to change or create a file) opens the change in Visual Studio's compare window before you answer: the file as it is now on the left, the file as it would be on the right, the whole file, not just the lines on the card. Nothing changes until you click **Allow**. If the file has changed since Claude looked at it, the chat says why it can't show the diff.
+
+![A permission prompt](screenshots/permission.png "Claude asks before running a command")
+
+![Deny with reason](screenshots/permission-reason.png "Tell Claude why not, or what to do instead")
+
+![A file change with View diff](screenshots/permission-diff.png "View diff: the change in Visual Studio's compare window")
+
+**Questions.** Sometimes Claude needs a decision. Pick an option (or type your own answer) and click **Submit**, or **Skip**.
+
+![Claude asking a question](screenshots/question.png "Pick an answer and Submit")
+
+**Plans.** In plan mode, Claude shows a plan first. **Approve** lets it start, **Approve + accept edits** lets it start without asking about each file change, and **Keep planning** sends it back with your notes.
+
+Once you've answered, the card folds into a one-line summary. Click the line to see the card again.
+
+> **Tip:** if Visual Studio is in the background when Claude needs you, the taskbar button flashes and Windows shows a notification. Click it to jump straight back to that tab.
+
+## Model, effort and permissions
+
+The chips on the console strip change how Claude works. Changes apply straight away, even mid-conversation.
+
+- **Model**: which Claude model answers. The top of the list is always the latest; you can also pick a specific version.
+- **Effort**: how hard Claude thinks. Higher is more thorough but slower. The list only shows the levels your model supports. A model with no effort setting (such as Haiku) shows n/a and keeps your level for the next model. A new level applies from Claude's next step, even in the middle of a reply.
+- **Reaver chase (Ultracode)**, the row under the effort levels, switches on Claude Code's dynamic workflows for every task, on top of the level you picked (only for models that have it). While it's on the row is ticked and the chip says so after the level: **High · Ultracode**, or **Full burn (High) · Reaver chase** in a wider window. Click the row again to switch it off. It lasts for the tab's conversation, through a trip to the terminal too; **Fresh start** begins again with your standing orders (below).
+
+![The effort menu, with Ultracode on](screenshots/effort.png "Effort: the levels this model has, and Reaver chase (Ultracode) on top")
+
+- **Perms**: how much Claude may do without asking:
+
+| Setting | Meaning |
+|---|---|
+| **By the book** (Default) | Asks before every change or command. |
+| **Mal's plan** (Plan) | Read-only: Claude looks around and writes a plan, nothing else. |
+| **Autopilot** (Auto) | Goes ahead with most things, asks about risky ones. |
+| **Kaylee's got it** (Accept Edits) | Edits files without asking, still asks about commands. |
+| **Off the grid** (Bypass) | Never asks. The chip turns blue so you don't forget. |
+
+![The permissions menu](screenshots/chips.png "Perms: how much Claude may do on its own")
+
+A new tab starts in the mode Claude Code's own settings give the folder. A project's settings can't start it in **Off the grid** or **Autopilot**, though: as in Claude Code itself, only your own settings (or a standing order, below) can.
+
+**Standing orders (Make default for new tabs):** the last row of the Model, Effort and Perms menus makes this tab's setting the one new tabs start with. That goes for **+** and **Old jobs**; a **Fresh start** keeps the tab's own model, effort, Ultracode and permissions. The row is ticked when the tab's setting already is the standing order. **⚙ ▸ Tabs & folders** sets them too: a list each for the model, the effort and the permissions, and the Ultracode switch. The first entry of each list is the built-in default (Opus, high effort, and the permission mode Claude Code's own settings give the folder); **Reset all** goes back to those.
+
+- The Model row keeps a name such as **Opus**, so new tabs move on to the next Opus when it comes out. A specific version you picked stays pinned.
+- The Effort row keeps Ultracode (**Reaver chase**) along with the level when it's on.
+- A permission mode set in the project's own Claude Code settings still comes first. **Off the grid (Bypass)** asks before it becomes the standing order.
+
+## Slash commands
+
+Type **/** at the start of the message box to see every command Claude Code knows. Keep typing to narrow the list, **Tab** fills one in, **Enter** runs it.
+
+![The slash command list](screenshots/slash.png "Type / to see the commands")
+
+A few useful ones:
+
+- **/compact** — squeezes the conversation down so Claude has room again (see the next section).
+- **/clear** — starts a fresh conversation in this tab.
+- **/model** and **/effort** — show a picker.
+- **/terminal** — opens this conversation in the Claude terminal.
+
+A few commands only work in the terminal (like **/mcp** or **/config**); the chat opens the terminal for those by itself.
+
+## How full is Claude's memory? (Hold)
+
+The **Hold** chip, at the top beside **Fuel**, shows how much of Claude's memory (its *context window*) this conversation uses. It turns amber at 75% and red at 90%. At 80% the chat also reminds you once.
+
+![The Hold chip and its reminder](screenshots/context.png "Hold: how full the conversation is")
+
+When it's getting full, click **Hold**: it puts **/compact** in the message box. Press **Enter** and Claude summarises the conversation so far and carries on with plenty of room; meanwhile the pill says **Stowing the cargo (Compacting the conversation)**. You can add a note after /compact about what to keep, for example `/compact keep the order validation details`.
+
+A message you'd started typing isn't lost: Hold sets it aside and puts it back in the box once the /compact is done (**Ctrl+Z** brings it back at once).
+
+## Your account and plan usage (Fuel)
+
+A Claude plan (Pro, Max, Team, Enterprise) has usage limits: one for the current session (5 hours) and one for the week. The **Fuel** chip at the top, left of **⋯**, shows the one you've used most, for example **5h 42%** or **7d 91%**. Like Hold, it turns amber at 75% and red at 90%, and at 90% the chat tells you once which limit it is and when it resets.
+
+Click **Fuel** (or open **⚙ ▸ Account**) to see:
+
+- **Ship's papers**: the account Claude Code is signed in with, and its plan.
+- **Fuel**: a bar for the session and one for the week (some plans also have a week for one model), each with when it resets.
+- **Reserve tank** (Extra usage): when the plan has extra usage, what's been spent past its limits this month, against the monthly cap. That part is billed. On a Team or Enterprise seat the organization's admin turns it on and sets the cap.
+- **Fare so far** (not on Pro or Max): what this tab's conversation has cost, and all tabs together. It's an estimate at list prices, the same number **/cost** shows. A Team or Enterprise seat's organization is billed for what goes past the seat's limits, so it shows there, and with an API key. On Pro and Max nothing is billed per request, so it doesn't.
+
+![The Account & usage panel](screenshots/usage.png "Fuel: your account and the plan's limits")
+
+![The panel for a Team seat](screenshots/usage-team.png "Fuel on a Team seat: the extra usage spent this month, and the session cost")
+
+The numbers come from Claude Code with each reply. Right after Visual Studio starts, on Pro and Max the chip shows **5h —** until a tab's first reply brings a reading (or the last one, if its window hasn't reset yet); on a Team or Enterprise seat it shows the session cost until then. **Refresh** asks again. With an API key there are no plan limits, so the chip shows the session cost instead. **⚙ ▸ Account ▸ Fuel gauge** hides the chip and the 90% reminder.
+
+## Checking and undoing Claude's changes
+
+### Ship's log
+
+**⋯ ▸ Ship's log** lists every file Claude changed in this tab.
+
+- Click a file to open Visual Studio's compare window: the left side is the file as it was before Claude touched it, the right side is the file now (you can edit it there).
+- Click **Revert** to put the file back the way it was before Claude's changes. For a file Claude created, Revert deletes it. It always asks first.
+- **No copy — can't revert** means no copy could be taken before Claude's first change: another program had the file locked, or it was changed in the terminal (**Engine room**). Such a file has no Revert, and is never deleted.
+- The list and its copies carry on through **Fresh start** and `/clear`, and go when you close the tab.
+
+![The Ship's log](screenshots/shipslog.png "Every file Claude changed, with Revert; the last one was locked, so no copy could be taken")
+
+### Rewind code to a turn
+
+Once Claude has changed files after a reply, that reply's **✳ Landed in …** line gets a **↶ Rewind code to here** button. It puts every file Claude changed since then back the way that reply left it.
+
+1. Click **↶ Rewind code to here**. A **Come about** card lists the files: put back, deleted (Claude created it later), or left as it is (when no copy could be taken). Click a file to see in Visual Studio's compare window what would change.
+2. Click **Rewind** to go ahead, or **Never mind**.
+
+- Only the code goes back; the conversation doesn't. Claude reads the files again before it next edits them, and you can tell it what you did.
+- Your own changes to those files since then are undone too. Each file is copied before the rewind, so **↶ Rewind code to here** on the newest reply brings everything back.
+- It waits while Claude is working: let the reply land, or press **■ Full stop**, first.
+- Changes made in the terminal (Engine room) have no copy, so they can't be rewound. Neither can changes from before a **Fresh start** that moved the tab to another folder, or changes from background jobs, which the chat doesn't see.
+- **⚙ ▸ Chat ▸ Come about (Rewind buttons)** hides the buttons.
+
+![Rewinding the code to an earlier reply](screenshots/rewind.png "Come about: the files that go back, before anything changes")
+
+### Review before you commit
+
+**Cargo ▸ Pending changes for review** asks Claude to look over everything you haven't committed and point out problems before it changes anything.
+
+## Tabs and conversations
+
+![Two tabs](screenshots/tabs.png "Each tab is its own conversation; the second one is waiting for an answer")
+
+- **+** opens a new tab (up to 10). Each gets a crew member's name and badge: the first tab is Serenity herself (the little ship), Jayne wears his knitted hat, Mal has his browncoat, Wash his toy T-rex, Kaylee a strawberry, Simon his stethoscope, Book his Bible, and so on.
+- The light on a tab shows its state: green is ready, pulsing means working, a slow amber pulse means background jobs are still running, and a steady orange light means it's waiting for your answer. A tab in the background that's waiting for you also gets a **!** after its name.
+- **×** closes a tab (it asks first while Claude is working there).
+
+**Tabs come back:** close Visual Studio with conversations open, and the next time it starts on that solution the chat reopens them, in the same order and with the same crew names, the first one in front. Each shows its conversation so far and carries on where it left off. Tabs that never got a message aren't kept. A reopened tab starts exactly as it was: the same model, effort, Ultracode and permission mode, **Off the grid (Bypass)** included. They're kept the moment you change them, so a crash doesn't lose them either. **⚙ ▸ Tabs & folders ▸ Reopen tabs when VS starts** switches this off.
+
+- Each solution keeps its own tabs. If the chat opened before the solution, the solution's tabs open when it loads, in place of an empty tab (anything you typed there moves along).
+- A conversation that's open in another Claude Code window (a terminal, or a second Visual Studio) stays there. The chat says so, and **Old jobs** brings it back once it's closed there.
+- **Reboot the ship** starts over with one empty tab, so a tab that made the chat hang can't do it again. Earlier conversations are in **Old jobs**.
+
+The **⋯ Captain's orders** menu:
+
+| Item | What it does |
+|---|---|
+| **Fresh start** | A brand-new conversation in this tab, on the same model, effort, Ultracode and permissions. |
+| **Clear the decks** | Clears the screen; the conversation carries on. |
+| **Search the logs** | Find in chat (Ctrl+F). |
+| **Ship's log** | The files Claude changed, with compare and Revert. |
+| **Old jobs** | Pick up an earlier conversation from this folder in a new tab; search them, or give one a name. |
+| **Ship's record** | Saves this conversation as a Markdown file. |
+| **Engine room** | Opens this conversation in the Claude terminal. |
+| **Reboot the ship** | Restarts everything if the chat gets stuck. |
+
+![The Captain's orders menu](screenshots/orders.png "⋯ Captain's orders")
+
+### Old jobs
+
+**⋯ ▸ Old jobs** lists past conversations in this folder, newest first. Pick one and click **Resume** to carry on where you left off: it opens in a new tab, which first shows the conversation so far. You can type straight away; a message you send waits until the history is in.
+
+- A conversation that's already open in a tab says **open in a tab**, and Resume just switches to it.
+- One that's open in another Claude Code window (a terminal, or a second Visual Studio) says **open in another window**, and Resume won't open it until it's closed there (the chat says so): two windows writing one conversation would spoil it.
+
+![Resuming an old conversation](screenshots/oldjobs.png "Old jobs: pick a past conversation")
+
+**Search** with the box at the top: type some words and the list shows every conversation in this folder that has all of them somewhere, in what you wrote or what Claude answered (not in the files it read). Put words in quotes to find them together, like `"guest checkout"`. Each match shows the words around it. Clear the box (or press **Esc**) for the full list again.
+
+![Searching the old conversations, and renaming one](screenshots/oldjobs-search.png "Old jobs: every conversation with those words, the picked one being renamed")
+
+**Rename** gives the picked conversation a name of its own, so it's easy to find later. Leave the name empty to take it off again. The name is stored with the conversation, so Claude Code's own `/resume` list shows it too.
+
+### Ship's record (save a conversation)
+
+**⋯ ▸ Ship's record** saves this tab's conversation as a Markdown file: your messages, Claude's replies, its thinking and a one-line note for each tool it ran (not the tools' output). Pick where to save it (it starts in the solution's folder); it then opens in Visual Studio. A message you took back with **✎ Edit** isn't in it.
+
+### Background jobs
+
+Claude can start work that keeps going after its reply (long builds, helper agents, workflows). While that's happening the pill says **Working the problem**. Click the pill to see the list, also while Claude is still answering. When the last one finishes you'll see **Job's done. Let's be bad guys.**
+
+The list shows each job with how long it has run. A workflow lists its agents under each phase ("Find · 2/3 done"), each with a ring: ticked when done, half-filled while working, dashed while queued, red when it failed, with the model, the tokens and tool calls so far, the tool an agent is using now, retries, and the error in full when one fails. A job that has been quiet for five minutes says it may be stuck.
+
+![The background jobs list, opened from the pill](screenshots/jobs.png "Working the problem: a workflow's agents, phase by phase")
+
+Background jobs run inside the tab's Claude process: **Fresh start**, `/clear`, the **Engine room** or closing the tab stops them, so those ask first. So does closing Visual Studio while a tab is working or has jobs out.
+
+**The Serenity convoy:** whenever agents are out working (in the background or as part of a reply), Serenity cruises along the bottom of the chat towing one crew tag per agent. Hover a tag to see what that agent is doing. When an agent finishes, its tag gets a ✓ and drops off; when they're all back, Serenity flies on.
+
+![The Serenity convoy](screenshots/convoy.png "Wash is back; Zoë and Jayne are still out")
+
+## The terminal (Engine room)
+
+Some things only work in Claude Code's own terminal. **⋯ ▸ Engine room** (or **/terminal**) opens the same conversation there. Close the terminal with **×** to come back to the chat; anything that happened in the terminal shows up in the chat.
+
+- Start another conversation there (`/clear`, or `/resume` an old one) and the tab follows it when you come back. One that's open somewhere else (another tab, or another Claude Code window) isn't followed: the tab keeps its own, and says so.
+- A permission mode you switch to there (**Shift+Tab**) carries over to the chat.
+- Files changed in the terminal show in the **Ship's log** as **No copy — can't revert**.
+- **Ctrl+J** starts a new line in the terminal's prompt.
+
+## Settings
+
+Click **⚙** at the top right. Settings open over the chat, a page at a time: pick one from the list on the left (along the top in a narrow window), or use the arrow keys. **Esc**, the close button or a click outside closes them, and they open again on the page you used last.
+
+![Settings](screenshots/settings.png "⚙ Ship's systems: the Account page")
+
+- **Account**: who's signed in and the plan's usage limits, or the session cost with an API key (see [Your account and plan usage](#your-account-and-plan-usage-fuel)).
+  - **Sign in again**: switch accounts or renew the sign-in.
+  - **Fuel gauge (Usage chip)**: shows or hides the Fuel chip and the 90% reminder.
+- **Theme**:
+  - The theme: Browncoat (warm dark), Alliance (light), Classic (Visual Studio dark) or Blend in (Visual Studio's own colours, see below).
+  - **Text size**: A− and A+.
+  - **Sound effects**: the Firefly sound effects (same as the speaker at the top).
+  - **Serenity flybys**: Serenity flying across behind the chat every few minutes.
+  - **Ship's company (Crew persona)**: Claude's Firefly persona, and what it calls itself and you (see below).
+- **Chat**:
+  - **Notify when VS is in the background**: the taskbar flash and Windows notification when a reply lands or Claude needs you.
+  - **Duty roster (Task list)**: Claude's task list pinned above the message box while it works (see [The duty roster](#the-duty-roster-claudes-task-list)).
+  - **Crew reports (Sub-agent activity)**: a helper agent's tool calls inside its Agent card (see [Crew reports](#crew-reports-what-a-helper-agent-is-doing)).
+  - **Come about (Rewind buttons)**: the **↶ Rewind code to here** buttons on replies (see [Rewind code to a turn](#rewind-code-to-a-turn)).
+  - **Second thoughts (Edit last message)**: the **✎ Edit** on your last message (see [Chatting with Claude](#chatting-with-claude)).
+  - **Standing by (Queued messages)**: on, a message you send while Claude works waits over the message box until Claude reads it; off, it goes straight into the conversation (and can't be withdrawn).
+- **Visual Studio**:
+  - **Cortex link (VS tools for Claude)**: lets Claude look at Visual Studio for itself, off unless you switch it on (see below).
+  - **Batten down (Save before send)**: files with unsaved changes when you send: **Save** them, **Ask** (to begin with), or leave them (**Off**).
+  - **Hull breach alarm (Build failures)**: the card that offers a failed build's errors to Claude.
+  - **Ship's briefing (VS host prompt)**: what each tab's Claude is told about Visual Studio (see below).
+- **Privacy**: whether Anthropic may train on your conversations, what else Claude Code sends, and what it keeps on this computer (see below).
+- **Tabs & folders**:
+  - **Reopen tabs when VS starts** (see [Tabs and conversations](#tabs-and-conversations)).
+  - **New tabs start with**: the model, effort, Ultracode and permissions, with **Reset all** (see [Model, effort and permissions](#model-effort-and-permissions)).
+  - **Cargo bays (Extra folders)**: folders outside the solution that Claude may work in (see below).
+- **MCP servers**: the MCP servers of the tab in front, with Reconnect and on/off switches (see below).
+- **About**:
+  - **Claude Code**: the installed version. **Update** installs the newest one: every tab's Claude (side questions too) pauses until the update terminal closes and carries on with your next message.
+  - **Mechanic's log (Diagnostics)**: **Copy** puts the chat's recent diagnostics on the clipboard, for a bug report (see [Reporting a problem](#reporting-a-problem)).
+
+### Smuggler's hold (Privacy)
+
+**⚙ ▸ Privacy** gathers what Claude Code sends and keeps, besides the conversation itself (which goes to Anthropic so Claude can answer).
+
+- **Help improve Claude (model training)**: whether Anthropic may train its models on your chats and coding sessions is one setting on your Claude account, changed on claude.ai. **How it works…** (or typing `/privacy-settings` in the chat) opens a window that explains the setting, names the account you're signed in with, and links to its privacy page; **claude.ai…** goes straight there. Shiny Claude can't switch it for you: Claude Code itself only links to that page. The page says which terms apply to the account signed in:
+  - **Free, Pro or Max**: the claude.ai setting decides. While it's on, your sessions can be used for training and are kept for 5 years; off, they're kept for 30 days.
+  - **Team, Enterprise or an API key**: commercial terms apply, and your sessions aren't used for training unless your organization joined Anthropic's Development Partner Program.
+  - **Bedrock, Vertex or another cloud provider**: that provider's terms apply.
+- **What Claude Code sends**: three switches, all on to begin with (Claude Code's own behaviour). New tabs get a change at once; an open tab gets it when its Claude restarts (**⋯ ▸ Fresh start**, or the **Engine room** and back).
+  - **Usage telemetry**: latency, reliability and usage metrics, never your code, prompts or file paths. Switching it off also stops Claude Code's feature flags, so features Anthropic rolls out gradually can go missing.
+  - **Error reports**: details of errors and crashes.
+  - **Non-essential traffic**: off covers the two above, plus background updates, release notes, `/feedback` and availability checks. Claude Code then stops updating itself; **⚙ ▸ About ▸ Update** still works.
+  - A switch that's already off somewhere else (Visual Studio's environment, or the `env` block of your `~/.claude/settings.json`) shows **Off**, can't be changed here, and says where.
+- **Keep transcripts**: how long Claude Code keeps conversations on this computer before deleting them (30 days to begin with). It's `cleanupPeriodDays` in your `~/.claude/settings.json`, so the terminal follows it too; the rest of that file is left as it was. **Old jobs** can only resume what's still kept.
+- **Message box history**: **Clear** forgets the messages that **↑** brings back in an empty message box.
+- **Stream recording**: says whether `SHINYCLAUDE_RECORD` is copying conversations to disk (a developer setting for building tests; off unless set).
+- **Show** goes to the **Visual Studio** page, where **Ship's briefing** and **Cortex link** decide what Claude is told about Visual Studio and what it can look at there.
+
+### Cargo bays (extra folders)
+
+Claude reads your solution's folder without asking, but asks before it reads anything outside it. If your work keeps reaching into other folders (a shared docs repo, a framework's help files), list them under **⚙ ▸ Tabs & folders ▸ Cargo bays** and Claude treats them like the solution folder.
+
+![Cargo bays](screenshots/cargobays.png "⚙ ▸ Tabs & folders: standing orders and Cargo bays (extra folders)")
+
+- **Add folder…** picks a folder; **×** removes one. Each solution keeps its own list.
+- Projects of your solution that sit outside the solution folder come aboard on their own, marked **project**. **Project folders outside the solution** switches that off for this solution; Claude then asks before it works in them, as anywhere else outside the solution.
+- Changes apply to new tabs, and to an open tab when its Claude restarts. To bring a new folder into a conversation that's already going, take it to the **Engine room** and back: the conversation carries on.
+- A folder that has gone shows **not found** and is left out until it's back; the tab says so when its Claude starts.
+- Folders with **%** or **!** in their path can't be added, and neither can network paths (`\\server\share`): map the share to a drive letter and add that instead.
+
+### Cortex link (VS tools for Claude)
+
+With **⚙ ▸ Visual Studio ▸ Cortex link** on, Claude can look at Visual Studio itself instead of waiting for you to send it things:
+
+- **The Error List**: the build and IntelliSense errors and warnings, so it can check its own changes compile.
+- **Open documents**: which files you have open, which one is in front, and which have unsaved changes.
+- **The selection**: what you've selected in the active document, so "fix this" works without pasting.
+- **The diff viewer**: Claude can show you a change in VS's diff viewer before making it. Nothing is written; both sides are read-only copies.
+
+These show up in the chat as tool calls like **get_diagnostics (visualstudio)**, and they don't ask permission. They work only inside this Visual Studio: the tools talk to the tab's own Claude process, with no network port.
+
+- It's off until you switch it on. Switching it on reaches new tabs, and an open tab when its Claude restarts (take it to the **Engine room** and back to keep the conversation). Switching it off stops the tools at once.
+- If Visual Studio is busy (a build, or a dialog waiting for you), a tool gives up after 20 seconds and tells Claude so.
+
+### Ship's company (what Claude is told)
+
+Every tab's Claude gets a few lines from Shiny Claude on top of its usual instructions. **⚙ ▸ Visual Studio ▸ Ship's briefing** and **⚙ ▸ Theme ▸ Ship's company** set them:
+
+![Ship's company](screenshots/crew.png "⚙ ▸ Theme ▸ Ship's company: the crew persona")
+
+- **Always**: only Claude's last message in a turn shows as a reply (what it writes between tool calls arrives as a short **Thinking** note), so Claude is told to put its answer in that last message.
+- **Ship's briefing (VS host prompt)**: Claude knows it's working inside Visual Studio, that a file reference like `src/Orders/OrderService.cs:42` opens that line in the editor when you click it, and which solution is open. On to begin with.
+- **Crew persona**: Claude goes by the tab's crew name (the one on the tab, like Kaylee Frye; the first tab, Serenity, is the ship herself) and calls you Capt'n. Now and then, and only in chat replies: never in code, comments, commit messages or documents. If your own CLAUDE.md says how Claude should address you, that comes first. On to begin with.
+  - **Call me**: a name Claude goes by in every tab. Leave it empty for each tab's own crew name.
+  - **Call you**: what Claude calls you. Leave it empty for no form of address.
+  - Names can have letters, digits, spaces, apostrophes, hyphens and periods, up to 30 characters; anything else is refused with a note under the boxes.
+- Changes apply when a tab next starts or restarts: new tabs, **⋯ ▸ Fresh start**, or a trip to the **Engine room** and back (which keeps the conversation).
+
+### Comms (MCP servers)
+
+**⚙ ▸ MCP servers** lists the MCP servers the tab in front's Claude has, the same ones Claude Code's `/mcp` shows, without going to the terminal:
+
+![Comms](screenshots/comms.png "⚙ ▸ MCP servers: the tab's MCP servers")
+
+- Each server shows where it's set up (user, project, local, plugin…), how many tools it brings, and its state: **Signal clear (Connected)**, **Hailing (Connecting)**, **No signal (Failed)** with the reason, **Needs papers (Sign-in needed)** or **Silent running (Off)**.
+- **Reconnect** tries a failed (or connected) server again. **On/Off** switches a server on or off. Off is kept for the folder, as `/mcp` does it, so the folder's other tabs drop the server when their Claude restarts.
+- **Sign in…** opens `/mcp` in the **Engine room**, where the sign-in runs.
+- **visualstudio** is the Cortex link's own server: switch it with **Cortex link** instead.
+- **Refresh** asks again. A tab whose Claude isn't running shows the list from its last turn, with no buttons.
+
+### Blend in (Follow Visual Studio)
+
+Pick **Blend in (Follow Visual Studio)** under **⚙ ▸ Theme** and the chat takes Visual Studio's own colours: the background and text of its tool windows, its text boxes, and the theme's accent colour on **Send** and on your own messages. Change Visual Studio's theme (**Tools ▸ Theme**) and the chat changes with it straight away.
+
+![Blend in, with Visual Studio's Light theme](screenshots/vstheme-light.png "⚙ ▸ Theme ▸ Blend in (Follow Visual Studio)")
+
+- Code blocks stay on a dark panel, so code colours read the same in every theme.
+- Warnings, errors and the tab lights keep the chat's own colours.
+- Visual Studio 2026's colourful themes (Cool Slate, Juicy Plum and the rest) bring their accent colour along.
+
+## Signing in again or switching accounts
+
+Use **View ▸ Shiny Claude ▸ Reauthorize** in Visual Studio (or **⚙ ▸ Account ▸ Sign in again**). The chat shows a **New papers** card: pick the account type and click **Sign in**. Your browser asks you to approve, then every tab uses the new sign-in.
+
+![Signing in again](screenshots/signin.png "New papers: sign in again")
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| **Dead in the water** | Claude stopped. Just send your next message; it starts again. |
+| **Claude hasn't responded for 20 seconds** | It often comes back on its own, so you can wait. If it doesn't, use **⋯ ▸ Fresh start** or restart (below). |
+| **Cortex is jammed** on the pill | Claude Code can't get through to Claude and keeps retrying by itself. Wait, or press **■ Full stop**. |
+| **✗ Crash landing · turn failed** under a reply | The red error above it says why. Send your message again (or `/compact` first, if the conversation got too long). |
+| **That message is too big to send** | Attach fewer or smaller pictures; the message goes back in the box. |
+| **Not signed in / authentication errors** | **View ▸ Shiny Claude ▸ Reauthorize**. |
+| **The chat is frozen or blank** | **View ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\, B** (works even when the chat itself won't respond). |
+| **The chat keeps crashing** | The chat came back on its own three times in two minutes, so it's staying down. Click **Reboot the ship (Try again)** under the message, or use **View ▸ Shiny Claude ▸ Restart**. |
+| **Still working the problem…** when you close Visual Studio | A tab is still answering, or has background jobs. Closing stops them; **No** keeps Visual Studio open. |
+| **A file link says it can't find the file** | The file may be outside the tab's folder; open it yourself or ask Claude for the full path. |
+
+## Reporting a problem
+
+The chat keeps a short diagnostics trace while it runs: what each tab's Claude process did, and any errors. Nothing has to be switched on first, and none of it goes to disk.
+
+1. Click **⚙ ▸ About ▸ Mechanic's log ▸ Copy** soon after the problem, while the trace still covers it (it keeps the latest couple of thousand lines). The button says **Copied**.
+2. Paste it into your bug report or message, with a line about what you did and what you expected.
+
+The trace has no message text, but it does have folder paths, session ids and the tabs' settings, so read it over before you share it.
+
+For a longer look, set the `SHINYCLAUDE_LOG` environment variable (any value) and restart Visual Studio: each Visual Studio window then also writes the trace to its own `%LocalAppData%\ShinyClaude\chat-session-<pid>.log`, and logs over a day old are cleaned up automatically. Developers can set `SHINYCLAUDE_RECORD` as well, which records everything that goes to and from Claude, conversation included, to turn into tests.
+
+## Keyboard shortcuts
+
+| Keys | What they do |
+|---|---|
+| **Enter** | Send the message |
+| **Shift+Enter** | New line in the message |
+| **Shift+Esc** | Stop Claude, wherever you are in the chat |
+| **↑ / ↓** (empty box) | Earlier / later messages you sent |
+| **/** | Slash commands |
+| **@** | Mention a file |
+| **Tab** | Fill in the highlighted command or file |
+| **Ctrl+V** | Paste a screenshot as an attachment |
+| **Ctrl+F** | Find in chat |
+| **Enter / Shift+Enter** (in Find) | Next / previous match |
+| **Enter / Esc** (in Old jobs' search) | Go to the first match / clear the search |
+| **Esc** | Close a menu, list or the Find bar; leave btw mode, then close the btw answer |
+| **Ctrl+Tab / Ctrl+Shift+Tab** | Next / previous tab (**Ctrl+PageDown / Ctrl+PageUp** too, if Visual Studio keeps Ctrl+Tab for itself) |
+| **← / →**, **Home / End** (on a tab) | Go to another tab; **Delete** closes the tab (asking first while Claude works) |
+| **↓ / ↑** (on a chip) | Open its menu. In a menu, **↑ ↓ Home End** move, **Enter** picks, **Esc** goes back to the chip |
+
+**Tab** moves through the chat as on any page: the tabs, the buttons, the cards and the tool-card headers (**Enter** opens one). After you pick from a menu or answer a card, the keyboard goes back to the message box.
+
+**Screen readers and Windows settings:** a reply is read out once, when it has landed, not while it streams; a card asking for your answer is read out at once, with the tab's name when it's from a tab in the background. With a Windows contrast theme on, the chat uses its colours; with **Animation effects** off, nothing pulses or flies.
+
+### In Visual Studio
+
+These work anywhere in Visual Studio. Press **Ctrl+\\**, then the letter (with **Ctrl** still held down or not):
+
+| Keys | What they do |
+|---|---|
+| **Ctrl+\\, L** | Open the chat (**View ▸ Shiny Claude ▸ Launch**) |
+| **Ctrl+\\, F** | Add the file you're in, and the selected lines, to your message (**File location + selection**) |
+| **Ctrl+\\, B** | Hard restart, for when the chat hangs (**View ▸ Shiny Claude ▸ Restart**). If Claude is still working in a tab, it asks first. |
+
+**Ctrl+\\** starts Visual Studio's own window keys too (**Ctrl+\\, E** opens the Error List). To change these, go to **Tools ▸ Options ▸ Environment ▸ Keyboard** and search for **ShinyClaude**.
+
+## Just for fun
+
+- **/shiny** plays a line from the crew; **/sound** plays a random clip from the show, any of them, even with sound effects off; **/vera** introduces Jayne's favourite gun.
+- Leave the chat alone for ten minutes and the dinosaurs come to visit.
+- Long replies get the walking dinosaurs; running agents get the Serenity convoy.
+- Keep an eye on the background: every few minutes Serenity flies across behind the chat, from the left or the right, climbing or descending. Turn it off with **⚙ ▸ Theme ▸ Serenity flybys**. It stays away while Windows' animation effects are off or a contrast theme is on.
