@@ -186,7 +186,7 @@ Once you've answered, the card folds into a one-line summary. Click the line to 
 
 The chips on the console strip change how Claude works. Changes apply straight away, even mid-conversation.
 
-- **Model**: which Claude model answers. The top of the list is always the latest; you can also pick a specific version.
+- **Model**: which Claude model answers. The top of the list is always the latest; you can also pick a specific version. On a GitHub Copilot tab the list is your Copilot plan's models instead (see [GitHub Copilot tabs](#github-copilot-tabs)).
 - **Effort**: how hard Claude thinks. Higher is more thorough but slower. The list only shows the levels your model supports. A model with no effort setting (such as Haiku) shows n/a and keeps your level for the next model. A new level applies from Claude's next step, even in the middle of a reply.
 - **Reaver chase (Ultracode)**, the row under the effort levels, switches on Claude Code's dynamic workflows for every task, on top of the level you picked (only for models that have it). While it's on the row is ticked and the chip says so after the level: **High · Ultracode**, or **Full burn (High) · Reaver chase** in a wider window. Click the row again to switch it off. It lasts for the tab's conversation, through a trip to the terminal too; **Fresh start** begins again with your standing orders (below).
 
@@ -227,6 +227,8 @@ A few useful ones:
 
 A few commands only work in the terminal (like **/mcp** or **/config**); the chat opens the terminal for those by itself.
 
+On a GitHub Copilot tab, **/compact**, **/clear**, **/model**, **/context**, **/usage** and **/help** work the same way. Claude Code's own commands (such as **/mcp**) say they're Claude-only instead of being sent to Copilot as text.
+
 ## How full is Claude's memory? (Hold)
 
 The **Hold** chip, at the top beside **Fuel**, shows how much of Claude's memory (its *context window*) this conversation uses. It turns amber at 75% and red at 90%. At 80% the chat also reminds you once.
@@ -253,6 +255,8 @@ Click **Fuel** (or open **⚙ ▸ Account**) to see:
 ![The panel for a Team seat](screenshots/usage-team.png "Fuel on a Team seat: the extra usage spent this month, and the session cost")
 
 The numbers come from Claude Code with each reply. Right after Visual Studio starts, on Pro and Max the chip shows **5h —** until a tab's first reply brings a reading (or the last one, if its window hasn't reset yet); on a Team or Enterprise seat it shows the session cost until then. **Refresh** asks again. With an API key there are no plan limits, so the chip shows the session cost instead. **⚙ ▸ Account ▸ Fuel gauge** hides the chip and the 90% reminder.
+
+On a **GitHub Copilot tab**, Fuel reads your Copilot plan instead: the share of the month's premium requests used, for example **PR 21%**. **⚙ ▸ Account** has a **GitHub Copilot** block beside Claude's (first when a Copilot tab is in front) with who's signed in, the plan, a premium-requests bar with the date it resets, **Sign in** and **Refresh**. Refresh works with no Copilot tab open.
 
 ## Checking and undoing Claude's changes
 
@@ -293,6 +297,9 @@ Once Claude has changed files after a reply, that reply's **✳ Landed in …** 
 - **+** opens a new tab (up to 10). Each gets a crew member's name and badge: the first tab is Serenity herself (the little ship), Jayne wears his knitted hat, Mal has his browncoat, Wash his toy T-rex, Kaylee a strawberry, Simon his stethoscope, Book his Bible, and so on.
 - The light on a tab shows its state: green is ready, pulsing means working, a slow amber pulse means background jobs are still running, and a steady orange light means it's waiting for your answer. A tab in the background that's waiting for you also gets a **!** after its name.
 - **×** closes a tab (it asks first while Claude is working there).
+- **Each tab has its own colour**, the same one every time for the same crew name: a bar under the tab. The message box wears the colour of the tab in front down its left edge, and a nameplate above it says whose box it is and which engine it's on (for example **● Kaylee Frye · GitHub Copilot**). The box's hint says **Message Kaylee Frye…** too, so a message doesn't go to the wrong agent.
+- **When the tabs don't fit** (a narrow window, or many tabs), they don't shrink past a readable size. Instead the strip turns into one dropdown showing the tab in front. Open it to pick any agent, or close one with its **×**. Widen the window and the tabs come back.
+- A click anywhere on a tab, its crew badge included, picks it.
 
 **Tabs come back:** close Visual Studio with conversations open, and the next time it starts on that solution the chat reopens them, in the same order and with the same crew names, the first one in front. Each shows its conversation so far and carries on where it left off. Tabs that never got a message aren't kept. A reopened tab starts exactly as it was: the same model, effort, Ultracode and permission mode, **Off the grid (Bypass)** included. They're kept the moment you change them, so a crash doesn't lose them either. **⚙ ▸ Tabs & folders ▸ Reopen tabs when VS starts** switches this off.
 
@@ -328,6 +335,8 @@ The **⋯ Captain's orders** menu:
 
 ![Searching the old conversations, and renaming one](screenshots/oldjobs-search.png "Old jobs: every conversation with those words, the picked one being renamed")
 
+Conversations from GitHub Copilot tabs are listed too, marked **Copilot ·**, and Resume opens them in a Copilot tab.
+
 **Rename** gives the picked conversation a name of its own, so it's easy to find later. Leave the name empty to take it off again. The name is stored with the conversation, so Claude Code's own `/resume` list shows it too.
 
 ### Ship's record (save a conversation)
@@ -356,6 +365,34 @@ Some things only work in Claude Code's own terminal. **⋯ ▸ Engine room** (or
 - A permission mode you switch to there (**Shift+Tab**) carries over to the chat.
 - Files changed in the terminal show in the **Ship's log** as **No copy — can't revert**.
 - **Ctrl+J** starts a new line in the terminal's prompt.
+
+On a GitHub Copilot tab the Engine room is the **GitHub Copilot CLI's** own terminal, on the same conversation. What you do there shows up in the chat when you close it.
+
+## GitHub Copilot tabs
+
+Any tab can run on **GitHub Copilot** instead of Claude Code, with the same chat. Claude and Copilot tabs can sit side by side.
+
+**To switch a tab:** **⋯ ▸ Change engines (Switch to GitHub Copilot)**. The tab starts a fresh conversation on Copilot, keeping its effort and permission settings. The model chip reads **Copilot ·** and the model's name. **⋯ ▸ Change engines (Switch to Claude)** takes it back.
+
+**What you need:**
+
+- A **GitHub Copilot plan** (Free, Pro, Pro+, Business or Enterprise).
+- The **GitHub Copilot CLI**, to sign in and for the Engine room: `winget install GitHub.Copilot`.
+- The **.NET 10 runtime**.
+- Sign in once: **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot**, **⚙ ▸ Account ▸ GitHub Copilot ▸ Sign in**, or `copilot login` in a terminal.
+
+The first Copilot tab downloads the Copilot runtime from GitHub once (about 100 MB); the tab says so while it does.
+
+**What works the same:** streaming replies, tool cards, permission prompts (with **Always allow**), plan mode, questions, Stop, **Standing by** and **Second thoughts**, the **Ship's log** and **Rewind code to here**, **Hold**, **Old jobs**, **Ship's record**, side questions (**btw**), the **Engine room** and the **Cortex link** (VS tools).
+
+**What's different:**
+
+- **Models:** the model menu lists your Copilot plan's models, which can include Claude, GPT and others. If the model a tab starts with (your standing order, say Opus) isn't on your plan, it starts on the closest Claude model the plan has and tells you which.
+- **Fuel** shows Copilot's premium requests (see [Fuel](#your-account-and-plan-usage-fuel)). Every message to Copilot counts against them.
+- **Ultracode** is Claude Code's, so it isn't offered.
+- **Privacy:** a Copilot tab sends your messages and code to GitHub, under GitHub's terms, not to Anthropic. ⚙ ▸ Privacy's switches are Claude Code's.
+
+> **Tip:** Copilot conversations are kept in `%LocalAppData%\ShinyClaude\copilot-projects`, in the same format as Claude Code's, which is how Old jobs and Ship's record read them.
 
 ## Settings
 
@@ -476,9 +513,11 @@ Pick **Blend in (Follow Visual Studio)** under **⚙ ▸ Theme** and the chat ta
 
 ## Signing in again or switching accounts
 
-Use **View ▸ Shiny Claude ▸ Reauthorize** in Visual Studio (or **⚙ ▸ Account ▸ Sign in again**). The chat shows a **New papers** card: pick the account type and click **Sign in**. Your browser asks you to approve, then every tab uses the new sign-in.
+Use **View ▸ Shiny Claude ▸ Reauthorize Claude Code** in Visual Studio (or **⚙ ▸ Account ▸ Sign in again**). The chat shows a **New papers** card: pick the account type and click **Sign in**. Your browser asks you to approve, then every tab uses the new sign-in.
 
 ![Signing in again](screenshots/signin.png "New papers: sign in again")
+
+For GitHub Copilot tabs, use **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot** (or **⚙ ▸ Account ▸ GitHub Copilot ▸ Sign in**). It opens the Copilot CLI's sign-in in a console window; follow it in your browser. When that window closes, ⚙ ▸ Account shows who's signed in.
 
 ## When something goes wrong
 
@@ -489,7 +528,7 @@ Use **View ▸ Shiny Claude ▸ Reauthorize** in Visual Studio (or **⚙ ▸ Acc
 | **Cortex is jammed** on the pill | Claude Code can't get through to Claude and keeps retrying by itself. Wait, or press **■ Full stop**. |
 | **✗ Crash landing · turn failed** under a reply | The red error above it says why. Send your message again (or `/compact` first, if the conversation got too long). |
 | **That message is too big to send** | Attach fewer or smaller pictures; the message goes back in the box. |
-| **Not signed in / authentication errors** | **View ▸ Shiny Claude ▸ Reauthorize**. |
+| **Not signed in / authentication errors** | **View ▸ Shiny Claude ▸ Reauthorize Claude Code**, or **Reauthorize GitHub Copilot** on a Copilot tab. |
 | **The chat is frozen or blank** | **View ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\, B** (works even when the chat itself won't respond). |
 | **The chat keeps crashing** | The chat came back on its own three times in two minutes, so it's staying down. Click **Reboot the ship (Try again)** under the message, or use **View ▸ Shiny Claude ▸ Restart**. |
 | **Still working the problem…** when you close Visual Studio | A tab is still answering, or has background jobs. Closing stops them; **No** keeps Visual Studio open. |

@@ -14,6 +14,10 @@ When you update a bundled library, update its version here too.
 | [xterm.js](https://github.com/xtermjs/xterm.js) (`@xterm/xterm`) | 6.x * | `xterm.js`, `xterm.css` | MIT |
 | [xterm.js fit addon](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit) (`@xterm/addon-fit`) | matches xterm.js | `xtermfit.js` | MIT |
 | [Microsoft Edge WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) | 1.0.3967.48 | `Microsoft.Web.WebView2.Core.dll`, `.Wpf.dll`, `.WinForms.dll`, `WebView2Loader.dll` | BSD-3-Clause (Microsoft) |
+| [GitHub Copilot SDK](https://github.com/github/copilot-sdk) (`GitHub.Copilot.SDK`) | 1.0.34 | `CopilotBridge/GitHub.Copilot.SDK.dll` | MIT |
+| [Microsoft.Extensions.AI.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.AI.Abstractions) | 10.11.0 | `CopilotBridge/Microsoft.Extensions.AI.Abstractions.dll` | MIT (Microsoft) |
+| [Microsoft.Extensions.Logging.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions) | 10.0.14 | `CopilotBridge/Microsoft.Extensions.Logging.Abstractions.dll` | MIT (Microsoft) |
+| [Microsoft.Extensions.DependencyInjection.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions) | 10.0.14 | `CopilotBridge/Microsoft.Extensions.DependencyInjection.Abstractions.dll` | MIT (Microsoft) |
 
 \* The bundled `xterm.js` build has had its version banner stripped. Its option set (`overviewRuler.width`, `reflowCursorLine`, `scrollOnEraseInDisplay`) matches the 6.x line. Record the exact version here the next time it's replaced.
 
@@ -108,6 +112,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 The WebView2 package's own `NOTICE.txt` lists the open-source material inside Microsoft's binaries. Microsoft makes that source available at <https://3rdpartysource.microsoft.com>.
+
+### GitHub Copilot (the Copilot engine)
+
+The `CopilotBridge/` folder holds ShinyClaude's GitHub Copilot engine, with the libraries listed above, each under the MIT licence (GitHub, Inc. for the Copilot SDK; Microsoft Corporation and the .NET Foundation for Microsoft.Extensions). The MIT licence text is the one above.
+
+The GitHub Copilot runtime itself is **not** in the VSIX. The first time a tab runs on GitHub Copilot, the bridge downloads the release archive of the runtime version its SDK speaks from <https://github.com/github/copilot-cli/releases>, checks it against that release's SHA256SUMS.txt, and unpacks it into `%LocalAppData%\ShinyClaude\copilot-runtime`. It's GitHub's software, under GitHub's own terms, and using it needs a GitHub Copilot plan. Copilot tabs send your prompts and code to GitHub under those terms, not to Anthropic.
 
 ## Media
 

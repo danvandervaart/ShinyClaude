@@ -27,7 +27,8 @@ parallel sessions as you can juggle. It's all dressed head to toe in a loving
 **Firefly / Serenity** theme.
 
 ShinyClaude drives the Claude Code CLI you already use, so your account, models,
-settings, `CLAUDE.md` files and MCP servers all carry over.
+settings, `CLAUDE.md` files and MCP servers all carry over. **New in 1.0.42:** any tab
+can run on **GitHub Copilot** instead, with the same chat. See the [Changelog](CHANGELOG.md).
 
 > This repository is ShinyClaude's public home: downloads, the user guide, release
 > notes, bug reports and feature requests. **[Download the latest VSIX](../../releases/latest/download/ShinyClaude.vsix)**,
@@ -44,6 +45,7 @@ settings, `CLAUDE.md` files and MCP servers all carry over.
 - [FAQ](#faq)
 - [Getting help](#getting-help)
 - [Privacy](#privacy)
+- [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -60,6 +62,8 @@ settings, `CLAUDE.md` files and MCP servers all carry over.
 | **Undo with confidence** | The Ship's log lists every file Claude changed with a Revert button, and *Come about* rewinds code to an earlier turn. |
 | **Agents and workflows in view** | The duty roster shows Claude's task list, and helper agents report in as a convoy you can follow. |
 | **Plan usage at a glance** | *Hold* shows how full the conversation is and *Fuel* shows your plan's limits. |
+| **GitHub Copilot as a second engine** | Switch any tab to GitHub Copilot (⋯ ▸ Change engines) and keep the same chat: tool cards, permission prompts, Hold, Fuel (premium requests), Old jobs, the Engine Room and the VS tools. Your Copilot plan's models fill the model menu. |
+| **Tell your tabs apart** | Each tab has its own colour, and the message box shows the colour, name and engine of the tab you're typing to. Too many tabs to fit? The strip becomes one dropdown. |
 | **Screenshot paste** | Snip with Win+Shift+S and press Ctrl+V straight into the prompt. |
 | **Asides** | Ask a side question while Claude is mid-task without disturbing the thread. |
 | **Themes** | Browncoat, Alliance and Classic, or blend in with Visual Studio's own light or dark theme. |
@@ -92,6 +96,10 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
   ShinyClaude walks you through it.
 - **Microsoft Edge WebView2 Runtime**, which is already on current Windows 10 and 11.
 - .NET Framework 4.7.2, which ships with Visual Studio.
+- **Optional, for GitHub Copilot tabs:** a GitHub Copilot plan (Free, Pro, Pro+, Business
+  or Enterprise), the **GitHub Copilot CLI** to sign in (`winget install GitHub.Copilot`),
+  and the **.NET 10 runtime**. The first Copilot tab downloads the Copilot runtime from
+  GitHub once (about 100 MB).
 
 ## Install and first run
 
@@ -106,6 +114,9 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
 3. If Claude Code isn't signed in on this computer, choose your account type on the
    **No ship's papers** card and click **Sign in**.
 4. Type what you want and press **Enter**. Claude works in the open solution's folder.
+5. *(Optional)* To fly a tab on GitHub Copilot: sign in once with
+   **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot** (or `copilot login` in a terminal),
+   then pick **⋯ ▸ Change engines** in that tab.
 
 ## Documentation
 
@@ -119,8 +130,10 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
 | [Model, effort and permissions](docs/UserGuide.md#model-effort-and-permissions) · [Slash commands](docs/UserGuide.md#slash-commands) | Controlling how Claude works. |
 | [Checking and undoing Claude's changes](docs/UserGuide.md#checking-and-undoing-claudes-changes) | The Ship's log, Revert, and rewinding code to a turn. |
 | [Tabs and conversations](docs/UserGuide.md#tabs-and-conversations) · [The terminal](docs/UserGuide.md#the-terminal-engine-room) | Working in parallel and dropping to the native CLI. |
+| [GitHub Copilot tabs](docs/UserGuide.md#github-copilot-tabs) | Running a tab on GitHub Copilot: what you need, what works, what's different. |
 | [Settings](docs/UserGuide.md#settings) · [Keyboard shortcuts](docs/UserGuide.md#keyboard-shortcuts) | Themes, privacy, MCP servers, folders and every shortcut. |
 | [When something goes wrong](docs/UserGuide.md#when-something-goes-wrong) | What each warning means and what to do about it. |
+| [Changelog](CHANGELOG.md) | What's new in each release. |
 | [Third-party notices](THIRD-PARTY-NOTICES.md) | Open-source components bundled in the extension. |
 
 ## FAQ
@@ -133,6 +146,12 @@ Console account, the same way the Claude Code CLI does.
 No, it drives it. ShinyClaude runs the CLI you have installed, so anything you've set
 up for Claude Code (settings, `CLAUDE.md`, MCP servers, slash commands) works here too.
 The Engine Room opens the CLI's own terminal UI on the same conversation.
+
+**Can I use GitHub Copilot instead of Claude?**
+Yes, per tab. **⋯ ▸ Change engines** switches a tab to GitHub Copilot, and Claude and
+Copilot tabs can run side by side. You need a Copilot plan, the GitHub Copilot CLI to sign
+in, and the .NET 10 runtime. Copilot tabs use your Copilot plan's models and premium
+requests. See [GitHub Copilot tabs](docs/UserGuide.md#github-copilot-tabs).
 
 **Can Claude change my code without asking?**
 Only if you let it. The default permission mode, *By the book*, asks before every
@@ -172,11 +191,16 @@ its settings. The **⚙ ▸ Privacy** page can switch off the CLI's telemetry, e
 reporting and other non-essential traffic, and explains where to change whether your
 chats may be used for model training (a setting on your Claude account).
 
+A tab you switch to **GitHub Copilot** sends its messages and code to GitHub instead,
+under your Copilot account and GitHub's terms; ⚙ ▸ Privacy's switches are Claude Code's
+and don't apply to it. The first Copilot tab also downloads the Copilot runtime from
+GitHub's releases. Claude tabs never touch GitHub.
+
 ---
 
 <p align="center"><i>Aim to misbehave, responsibly. Keep flyin'.</i></p>
 
 <sub>ShinyClaude is an independent extension. It isn't made by or affiliated with
-Anthropic or Microsoft. Claude and Claude Code are trademarks of Anthropic.
-Visual Studio is a trademark of Microsoft. Firefly is a trademark of its respective owners,
+Anthropic, GitHub or Microsoft. Claude and Claude Code are trademarks of Anthropic.
+GitHub and GitHub Copilot are trademarks of GitHub. Visual Studio is a trademark of Microsoft. Firefly is a trademark of its respective owners,
 and the theme here is an affectionate fan tribute.</sub>
