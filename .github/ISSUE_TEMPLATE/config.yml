@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/danvandervaart/ShinyClaude/blob/main/docs/UserGuide.md
     about: How to use ShinyClaude, with pictures of every part of the chat.
   - name: Visual Studio Marketplace
-    url: https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude
+    url: https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS
     about: Install or update the extension, and leave a rating.

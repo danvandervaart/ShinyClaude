@@ -2,7 +2,21 @@
 
 What's new in each release of ShinyClaude. Download any release from the
 [Releases](../../releases) page, or get updates through the
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude).
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS).
+
+## 1.0.43 — 21 December 2026
+
+ShinyClaude is back on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS)
+as a new listing, and this release goes with it. It has the same features as 1.0.42.
+
+- **New name on the Marketplace:** *ShinyClaude: agent chat for Visual Studio*. The
+  listing and the extension now say plainly that ShinyClaude is an independent extension,
+  not made by or affiliated with Anthropic, GitHub or Microsoft.
+- **New extension identity.** Visual Studio sees 1.0.43 as a different extension from
+  1.0.41 and 1.0.42, so it won't update them. **If you installed 1.0.41 or 1.0.42,
+  uninstall it first** (Extensions ▸ Manage Extensions ▸ Installed ▸ ShinyClaude ▸
+  Uninstall, then restart Visual Studio), then install 1.0.43. Your conversations,
+  settings and tabs are kept. From 1.0.43 on, updates arrive through the Marketplace.
 
 ## 1.0.42 — 17 December 2026
 

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/danvandervaart/ShinyClaude?label=download&color=c98c3c"></a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Visual%20Studio-Marketplace-5C2D91?logo=visualstudio"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Visual%20Studio-Marketplace-5C2D91?logo=visualstudio"></a>
   <img alt="Visual Studio 2022 17.14+" src="https://img.shields.io/badge/Visual%20Studio-2022%2017.14%2B-68217A">
   <img alt="Free" src="https://img.shields.io/badge/price-free-2ea44f">
   <a href="https://danvandervaart.github.io/ShinyClaude/"><img alt="User Guide" src="https://img.shields.io/badge/docs-User%20Guide-c98c3c"></a>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="../../releases/latest/download/ShinyClaude.vsix"><b>Download the VSIX</b></a> ·
-  <a href="https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude"><b>Marketplace</b></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS"><b>Marketplace</b></a> ·
   <a href="https://danvandervaart.github.io/ShinyClaude/"><b>User Guide</b></a> ·
   <a href="../../issues/new?template=bug_report.yml"><b>Report a bug</b></a> ·
   <a href="../../issues/new?template=feature_request.yml"><b>Request a feature</b></a>
@@ -33,7 +33,7 @@ can run on **GitHub Copilot** instead, with the same chat. See the [Changelog](C
 > This repository is ShinyClaude's public home: downloads, the user guide, release
 > notes, bug reports and feature requests. **[Download the latest VSIX](../../releases/latest/download/ShinyClaude.vsix)**,
 > or install it from the
-> [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude).
+> [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS).
 
 ## Contents
 
@@ -108,7 +108,7 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
      [latest release](../../releases/latest). Close Visual Studio, double-click the file and
      click **Install**.
    - **Marketplace:** search for **ShinyClaude** in **Extensions ▸ Manage Extensions**, or use the
-     [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaude)
+     [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS)
      page. Visual Studio keeps it updated for you.
 2. Open a solution, then **View ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** then **L**.
 3. If Claude Code isn't signed in on this computer, choose your account type on the
