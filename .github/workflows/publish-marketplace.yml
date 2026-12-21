@@ -1,0 +1,89 @@
+# Publishes a GitHub release's ShinyClaude.vsix to the Visual Studio Marketplace listing
+# Keep-Flying.ShinyClaudeVS, using the Marketplace's Trusted Publishing (OIDC): no token or
+# password is stored anywhere. The Marketplace only accepts it because the publisher's
+# Trusted Publishing policy names this repository, this workflow file and the "marketplace"
+# environment.
+#
+# Runs when a release is published, or by hand (Actions > Publish to Visual Studio Marketplace >
+# Run workflow) for an existing release tag. The VSIX is built and checked outside GitHub
+# (see the release checklist); this workflow only uploads the release's own asset.
+
+name: Publish to Visual Studio Marketplace
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v1.0.44)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    environment: marketplace
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      VSSDK_VERSION: "18.13.1091"
+    steps:
+      - name: Check out the publish manifest and overview
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: marketplace
+
+      - name: Download the release's VSIX
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --pattern ShinyClaude.vsix --dir artifacts
+          if ($LASTEXITCODE -ne 0) { throw "Release $env:TAG has no ShinyClaude.vsix" }
+          $hash = (Get-FileHash artifacts\ShinyClaude.vsix -Algorithm SHA256).Hash.ToLowerInvariant()
+          "SHA-256 of ShinyClaude.vsix: $hash" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Check the VSIX is this listing's extension and this release's version
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("artifacts\ShinyClaude.vsix")
+          try {
+            $entry = $zip.Entries | Where-Object FullName -eq "extension.vsixmanifest"
+            $reader = New-Object IO.StreamReader($entry.Open())
+            [xml]$manifest = $reader.ReadToEnd()
+            $reader.Dispose()
+          } finally { $zip.Dispose() }
+          $identity = $manifest.PackageManifest.Metadata.Identity
+          # Never change: a different Id is a different extension that installs won't update to.
+          if ($identity.Id -ne "ShinyClaude.f2ec75fe-5632-4fc6-b2a2-b9434a7ac5d2") { throw "Unexpected VSIX Id $($identity.Id)" }
+          if ("v$($identity.Version)" -ne $env:TAG) { throw "VSIX version $($identity.Version) doesn't match the tag $env:TAG" }
+          "Publishing $($identity.Id) $($identity.Version): $($manifest.PackageManifest.Metadata.DisplayName)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Get VsixPublisher (Microsoft.VSSDK.BuildTools)
+        shell: pwsh
+        run: |
+          $pkg = "vssdk.zip"
+          Invoke-WebRequest "https://www.nuget.org/api/v2/package/Microsoft.VSSDK.BuildTools/$env:VSSDK_VERSION" -OutFile $pkg
+          Expand-Archive $pkg -DestinationPath vssdk -Force
+          $exe = Get-ChildItem vssdk -Recurse -Filter VsixPublisher.exe | Select-Object -First 1
+          if (-not $exe) { throw "VsixPublisher.exe not found in Microsoft.VSSDK.BuildTools $env:VSSDK_VERSION" }
+          "VSIXPUBLISHER=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish to the Visual Studio Marketplace
+        shell: pwsh
+        run: |
+          & $env:VSIXPUBLISHER publish `
+            -payload "artifacts\ShinyClaude.vsix" `
+            -publishManifest "marketplace\publishManifest.json" `
+            -oidc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "Published. The listing verifies for a few minutes before the new version is public: https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append

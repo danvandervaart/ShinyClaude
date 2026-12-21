@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": [ "coding" ],
+  "identity": {
+    "internalName": "ShinyClaudeVS",
+    "tags": [
+      "claude", "claude code", "ai", "ai assistant", "llm",
+      "chat", "code assistant", "agent", "terminal", "firefly"
+    ]
+  },
+  "overview": "overview.md",
+  "priceCategory": "free",
+  "publisher": "Keep-Flying",
+  "repo": "https://github.com/danvandervaart/ShinyClaude",
+  "private": false,
+  "qna": true
+}
