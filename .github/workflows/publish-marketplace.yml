@@ -101,6 +101,34 @@ jobs:
             -ContentType 'application/json' -Body (@{ publisherName = $publisher } | ConvertTo-Json -Compress)
           if (-not $exchange.credential) { throw "The Marketplace gave no credential for publisher ${publisher}; check its Trusted Publishing policy" }
           Write-Host "::add-mask::$($exchange.credential)"
+          # The package bundles a newer Microsoft.Identity.Client than VsixPublisher references
+          # (VsixPub0031 "could not load ... Microsoft.Identity.Client"): redirect it to the bundled one.
+          $msal = Join-Path (Split-Path $env:VSIXPUBLISHER -Parent) 'lib\Microsoft.Identity.Client.dll'
+          if (Test-Path -LiteralPath $msal) {
+            $msalVersion = [System.Reflection.AssemblyName]::GetAssemblyName($msal).Version.ToString()
+            $configPath = "$env:VSIXPUBLISHER.config"
+            $config = [xml](Get-Content -LiteralPath $configPath -Raw)
+            $ns = 'urn:schemas-microsoft-com:asm.v1'
+            $nsm = [System.Xml.XmlNamespaceManager]::new($config.NameTable)
+            $nsm.AddNamespace('asm', $ns)
+            $binding = $config.SelectSingleNode('/configuration/runtime/asm:assemblyBinding', $nsm)
+            $dependency = $config.SelectSingleNode("/configuration/runtime/asm:assemblyBinding/asm:dependentAssembly[asm:assemblyIdentity/@name='Microsoft.Identity.Client']", $nsm)
+            if (-not $dependency) {
+              $dependency = $config.CreateElement('dependentAssembly', $ns)
+              $identity = $config.CreateElement('assemblyIdentity', $ns)
+              $identity.SetAttribute('name', 'Microsoft.Identity.Client')
+              $identity.SetAttribute('publicKeyToken', '0a613f4dd989e8ae')
+              $identity.SetAttribute('culture', 'neutral')
+              [void]$dependency.AppendChild($identity)
+              [void]$binding.AppendChild($dependency)
+            }
+            $redirect = $dependency.SelectSingleNode('asm:bindingRedirect', $nsm)
+            if (-not $redirect) { $redirect = $config.CreateElement('bindingRedirect', $ns); [void]$dependency.AppendChild($redirect) }
+            $redirect.SetAttribute('oldVersion', "0.0.0.0-$msalVersion")
+            $redirect.SetAttribute('newVersion', $msalVersion)
+            $config.Save($configPath)
+            "Microsoft.Identity.Client redirected to $msalVersion"
+          }
           & $env:VSIXPUBLISHER publish `
             -payload "artifacts\ShinyClaude.vsix" `
             -publishManifest "marketplace\publishManifest.json" `
