@@ -63,7 +63,17 @@ couldn't, and a few things it can't. See the [User Guide](docs/UserGuide.md) for
 - **Claude in Chrome:** ⚙ ▸ Visual Studio ▸ Long-range scope lets Claude use your Chrome, with
   Anthropic's Claude in Chrome extension, to test a web app or read its console. A **Scope
   @browser** chip under the message box, `@browser` in the @ list, `/chrome`, and **Get the
-  extension**. Off until you switch it on.
+  extension**. Off until you switch it on. A tab whose Claude was already running connects
+  Chrome with its first `@browser` message, with no restart: the message waits a few seconds.
+  If the extension isn't in Chrome, a question card offers **Install in Chrome** (the message then
+  goes by itself once it's in) or **Send without Chrome**, then **Submit**; **Skip** keeps the message.
+- **Reconnect a failed MCP server in place:** Claude now knows that ⚙ ▸ MCP servers ▸
+  **Reconnect** restarts a server that failed or dropped out, and points you there instead of
+  to a new tab.
+- **Sessions know their own solution:** every Claude Code session on the computer sees the
+  others, whichever Visual Studio they run in. Each tab's session name now carries the open
+  solution (Kaylee Frye (NetDoc)), and Claude leaves another solution's sessions alone unless you
+  bring them up, and doesn't act for them without your OK.
 
 ### Fixes
 
