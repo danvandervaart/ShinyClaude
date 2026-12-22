@@ -4,6 +4,78 @@ What's new in each release of ShinyClaude. Download any release from the
 [Releases](../../releases) page, or get updates through the
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS).
 
+## 1.0.44 — 22 December 2026
+
+A big one: everything Anthropic's own Claude Code extension for VS Code can do that ShinyClaude
+couldn't, and a few things it can't. See the [User Guide](docs/UserGuide.md) for each.
+
+### New: review and control Claude's changes
+
+- **Change it before it lands.** On a Claude tab, **View diff** on a permission prompt opens
+  the change in Visual Studio's compare window with the right-hand side editable. Fix what you
+  want there, click **Allow**, and your version is what gets written.
+- **Keep or reject each change.** When one edit makes several separate changes, the prompt
+  shows each with **Kept** over it; click to reject one, and Allow writes only the rest.
+- **Comment on a plan, line by line.** A speech bubble beside every line of a plan opens a
+  comment box; **Keep planning** sends each comment under the line it's about. **Open in VS**
+  opens the plan as a Markdown document.
+- **Review all changes:** under ⋯ ▸ Ship's log, every changed file's diff in one card, with
+  Open in VS and Revert on each.
+
+### New: richer replies
+
+- **Diagrams:** Mermaid diagrams in a reply are drawn, with **Show source** and **Copy SVG**.
+- **Maths:** LaTeX formulas are typeset (prices like "$5 and $10" stay as they are).
+- **Copy** a whole reply (as Markdown) from its corner, or with `/copy`.
+- **Bookmarks:** mark a reply from its corner; `/bookmarks` or ⋯ ▸ Marked passages lists them
+  and takes you back. They stay with the conversation.
+- **Quote / Ask aside:** select text in a reply to quote it into your message, or to ask a
+  side question about it.
+
+### New: conversations and tabs
+
+- **A true /btw:** on a Claude tab, side questions now go to Claude Code's own `/btw`. It reads
+  the whole conversation, answers without adding to it, costs little, and remembers your earlier
+  side questions, so follow-ups work.
+- **`/fork`** (⋯ ▸ Fork in the road): a new tab that carries on from the conversation so far,
+  to try another way. The original stays as it was.
+- **Try again** on a turn that failed; **Send now** on a waiting message (stops the current
+  work, and your message goes next).
+- **A blue • on a tab** whose reply landed while you were in another one.
+- **Carry on:** a tab that comes back after Visual Studio closed mid-turn offers to carry on, or
+  does it by itself (⚙ ▸ Chat ▸ Keep flying).
+- **Fold the work** (⚙ ▸ Chat ▸ Batten the hatches, or `/focus`): thinking and tool rows arrive
+  folded, so the chat reads as your messages and Claude's replies.
+- **Old jobs:** Active / Archived / All, archive and auto-archive after quiet days, groups with a
+  filter, and delete. **From claude.ai…** brings over a session you started on claude.ai.
+
+### New: jobs and tools
+
+- **Stop one background job** from the jobs list; the rest carry on.
+- **Run in background:** a long command or helper agent gets a **Background** button once Claude
+  Code allows it (after it has run a while), and goes on in the background while Claude continues.
+- **MCP servers:** ⚙ ▸ MCP servers ▸ **Add a server…** (a command or a URL, kept for you, the
+  project, or all your projects) and **Remove**. An idle tab picks the change up at once.
+- **Plugins:** a new ⚙ ▸ Plugins page: your installed Claude Code plugins with On/Off and
+  Uninstall, and a search of your plugin marketplaces with **Install**.
+- **The Output window for Claude:** with the Cortex link on, Claude can read a pane of VS's
+  Output window (a build log, the debugger's output). It asks first, since output can hold secrets.
+- **Claude in Chrome:** ⚙ ▸ Visual Studio ▸ Long-range scope lets Claude use your Chrome, with
+  Anthropic's Claude in Chrome extension, to test a web app or read its console. A **Scope
+  @browser** chip under the message box, `@browser` in the @ list, `/chrome`, and **Get the
+  extension**. Off until you switch it on.
+
+### Fixes
+
+- **F5 works again for anyone building ShinyClaude:** the Marketplace name's colon broke the
+  Visual Studio SDK's deploy to the Experimental instance.
+- A screen reader reads a formula once and a diagram by its label.
+
+### Under the hood
+
+- Bundled: KaTeX 0.19.1 (maths, with its fonts) and Mermaid 12.4.1 (diagrams; it loads the
+  first time a diagram needs it). The VSIX grows by about 2.5 MB (to 11.8 MB).
+
 ## 1.0.43 — 21 December 2026
 
 ShinyClaude is back on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS)

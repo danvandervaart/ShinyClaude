@@ -37,6 +37,29 @@ happens to be a joy to fly. (And no, the theme never gets in the way of the work
   (premium requests), Old jobs, the Engine Room and the VS tools all work on Copilot tabs,
   with your Copilot plan's models in the model menu. Claude and Copilot tabs sit side by side.
 
+## Review Claude's work like a captain
+
+- **Change it before it lands** — open a proposed edit in Visual Studio's diff viewer,
+  adjust it there, and Allow writes your version. Or keep and reject each change of an
+  edit right on its permission card.
+- **Comment on a plan, line by line** — your comments go back to Claude under the lines
+  they're about. Open the plan in VS as Markdown.
+- **Review all changes** — every file Claude changed, its diff one under the other, with
+  Open in VS and Revert on each.
+- **A true /btw** — Claude Code's own side question: it reads the conversation, answers
+  without touching it, and remembers your earlier asides for follow-ups.
+- **Diagrams and maths** — Mermaid diagrams and LaTeX formulas drawn right in the reply.
+- **Copy, bookmark, quote** — copy a whole reply, bookmark the ones you'll want again,
+  select text to quote it back or ask aside about it.
+- **Fork, Try again, Send now** — try another approach in a new tab, resend a failed turn,
+  or jump a queued message ahead.
+- **Old jobs, sorted** — archive, auto-archive, groups and filters for past conversations.
+- **Jobs under control** — stop one background job, or send a long command to the background.
+- **MCP servers and plugins from settings** — add and remove MCP servers, install and
+  switch Claude Code plugins, without the terminal.
+- **Claude in Chrome** (optional) — let Claude test your web app in your own Chrome.
+- **Carry on** — a tab that comes back after Visual Studio closed mid-turn picks up where it stopped.
+
 ## Requirements
 
 - Visual Studio 2022 **17.14 or later** (Community, Professional, or Enterprise).
@@ -61,6 +84,6 @@ GitHub Copilot instead, sign in once with `copilot login`, then pick ⋯ ▸ Cha
 - **Release notes:** [CHANGELOG](https://github.com/danvandervaart/ShinyClaude/blob/main/CHANGELOG.md)
 - **Privacy:** ShinyClaude sends nothing anywhere itself. Claude tabs talk to Anthropic through
   your own Claude Code CLI and account; GitHub Copilot tabs talk to GitHub through your own
-  Copilot account.
+  Copilot account. Claude in Chrome and bringing over claude.ai sessions are off until you use them.
 
 *Aim to misbehave — responsibly. Keep flyin'.*

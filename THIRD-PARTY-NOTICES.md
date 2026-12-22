@@ -13,6 +13,8 @@ When you update a bundled library, update its version here too.
 | [highlight.js](https://github.com/highlightjs/highlight.js) | 11.11.1 | `highlight.min.js`, `highlight.css` (its VS 2015 theme) | BSD-3-Clause |
 | [xterm.js](https://github.com/xtermjs/xterm.js) (`@xterm/xterm`) | 6.x * | `xterm.js`, `xterm.css` | MIT |
 | [xterm.js fit addon](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit) (`@xterm/addon-fit`) | matches xterm.js | `xtermfit.js` | MIT |
+| [KaTeX](https://github.com/KaTeX/KaTeX) | 0.19.1 | `katex.min.js`, `katex.min.css` (font paths flattened, woff2 only), `KaTeX_*.woff2` (its fonts) | MIT |
+| [Mermaid](https://github.com/mermaid-js/mermaid) | 12.4.1 | `mermaid.min.js` (its single-file IIFE build, which bundles its dependencies; see below) | MIT |
 | [Microsoft Edge WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) | 1.0.3967.48 | `Microsoft.Web.WebView2.Core.dll`, `.Wpf.dll`, `.WinForms.dll`, `WebView2Loader.dll` | BSD-3-Clause (Microsoft) |
 | [GitHub Copilot SDK](https://github.com/github/copilot-sdk) (`GitHub.Copilot.SDK`) | 1.0.34 | `CopilotBridge/GitHub.Copilot.SDK.dll` | MIT |
 | [Microsoft.Extensions.AI.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.AI.Abstractions) | 10.11.0 | `CopilotBridge/Microsoft.Extensions.AI.Abstractions.dll` | MIT (Microsoft) |
@@ -23,10 +25,12 @@ When you update a bundled library, update its version here too.
 
 DOMPurify source for the bundled version: <https://github.com/cure53/DOMPurify/tree/3.2.6>. The minified file keeps its own `@license` banner.
 
-### MIT licence (marked, xterm.js, xterm.js fit addon)
+### MIT licence (marked, xterm.js, xterm.js fit addon, KaTeX, Mermaid)
 
 - marked: Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/). Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/).
 - xterm.js and the fit addon: Copyright (c) 2017-2019, The xterm.js authors (https://github.com/xtermjs/xterm.js). Copyright (c) 2014-2016, SourceLair Private Company (https://www.sourcelair.com). Copyright (c) 2012-2013, Christopher Jeffrey (https://github.com/chjj/).
+- KaTeX and its fonts: Copyright (c) 2013-2020 Khan Academy and other contributors (https://github.com/KaTeX/KaTeX).
+- Mermaid: Copyright (c) 2014 - 2022 Knut Sveidqvist (https://github.com/mermaid-js/mermaid). Its bundle `mermaid.min.js` includes these packages under their own licences (MIT unless named): @braintree/sanitize-url, @iconify/utils, @mermaid-js/parser, @upsetjs/venn.js, chevrotain (Apache-2.0), cytoscape, cytoscape-cose-bilkent, cytoscape-fcose, d3 and d3-sankey (ISC and BSD-3-Clause), dagre-d3-es, dayjs, DOMPurify (Apache-2.0 or MPL-2.0), elkjs (EPL-2.0), es-toolkit, KaTeX, khroma, marked, roughjs, stylis, ts-dedent. The minified file keeps their licence banners; full texts are in each package's repository, for the versions Mermaid 12.4.1 depends on.
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy

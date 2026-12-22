@@ -64,8 +64,14 @@ can run on **GitHub Copilot** instead, with the same chat. See the [Changelog](C
 | **Plan usage at a glance** | *Hold* shows how full the conversation is and *Fuel* shows your plan's limits. |
 | **GitHub Copilot as a second engine** | Switch any tab to GitHub Copilot (⋯ ▸ Change engines) and keep the same chat: tool cards, permission prompts, Hold, Fuel (premium requests), Old jobs, the Engine Room and the VS tools. Your Copilot plan's models fill the model menu. |
 | **Tell your tabs apart** | Each tab has its own colour, and the message box shows the colour, name and engine of the tab you're typing to. Too many tabs to fit? The strip becomes one dropdown. |
+| **Change it before it lands** | Edit a proposed change in Visual Studio's diff viewer and Allow writes your version, or keep and reject each change of an edit right on the prompt. Comment on a plan line by line. Review every changed file in one card. |
+| **Rich replies** | Mermaid diagrams and LaTeX maths drawn in the reply. Copy a whole reply, bookmark the ones you need again, select text to quote it or ask about it. |
+| **Fork, Try again, Send now** | Try another approach in a new tab, resend a failed turn, or jump a waiting message ahead. Tabs that come back after VS closed mid-turn carry on. |
 | **Screenshot paste** | Snip with Win+Shift+S and press Ctrl+V straight into the prompt. |
-| **Asides** | Ask a side question while Claude is mid-task without disturbing the thread. |
+| **Asides (a true /btw)** | Ask a side question while Claude is mid-task without disturbing the thread: Claude Code's own /btw, which remembers your earlier asides for follow-ups. |
+| **Old jobs, sorted** | Search, rename, archive (also by itself after quiet days), group and delete past conversations, or bring one over from claude.ai. |
+| **Jobs, MCP servers and plugins** | Stop one background job or send a long command to the background. Add and remove MCP servers and install Claude Code plugins from settings. |
+| **Claude in Chrome** | Optional: let Claude test your web app in your own Chrome, with Anthropic's extension. |
 | **Themes** | Browncoat, Alliance and Classic, or blend in with Visual Studio's own light or dark theme. |
 | **Privacy controls** | Switch off the CLI's telemetry, error reporting and non-essential traffic from one page. |
 
@@ -195,6 +201,11 @@ A tab you switch to **GitHub Copilot** sends its messages and code to GitHub ins
 under your Copilot account and GitHub's terms; ⚙ ▸ Privacy's switches are Claude Code's
 and don't apply to it. The first Copilot tab also downloads the Copilot runtime from
 GitHub's releases. Claude tabs never touch GitHub.
+
+Two things are off until you use them. **Claude in Chrome** (⚙ ▸ Visual Studio) lets Claude
+use your Chrome through Anthropic's extension: what it reads in a page goes to Anthropic like
+the rest of the conversation. **Old jobs ▸ From claude.ai…** fetches a session you started on
+claude.ai, only the one you pick in Claude Code's own picker.
 
 ---
 
