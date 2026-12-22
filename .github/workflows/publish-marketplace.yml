@@ -99,7 +99,7 @@ jobs:
           $exchange = Invoke-RestMethod -Method Post -Uri 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1' `
             -Headers @{ Authorization = "FederatedToken $($oidc.value)"; Accept = 'application/json'; 'X-Market-CI-Provider' = 'github-actions' } `
             -ContentType 'application/json' -Body (@{ publisherName = $publisher } | ConvertTo-Json -Compress)
-          if (-not $exchange.credential) { throw "The Marketplace gave no credential for publisher $publisher: check its Trusted Publishing policy" }
+          if (-not $exchange.credential) { throw "The Marketplace gave no credential for publisher ${publisher}; check its Trusted Publishing policy" }
           Write-Host "::add-mask::$($exchange.credential)"
           & $env:VSIXPUBLISHER publish `
             -payload "artifacts\ShinyClaude.vsix" `
