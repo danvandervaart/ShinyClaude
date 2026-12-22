@@ -33,7 +33,10 @@ jobs:
     environment: marketplace
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
-      VSSDK_VERSION: "18.13.1091"
+      # VsixPublisher 18.13.1091 refuses every upload with VS30063 ("You are not authorized"), with
+      # Trusted Publishing or a token alike; 18.12.1606 uploads, and has -oidc. Change it only to a
+      # version known to publish.
+      VSSDK_VERSION: "18.12.1606"
     steps:
       - name: Check out the publish manifest and overview
         uses: actions/checkout@v4
