@@ -84,9 +84,26 @@ jobs:
       - name: Publish to the Visual Studio Marketplace
         shell: pwsh
         run: |
+          # Trusted Publishing, with the exchange done here: GitHub's OIDC token (audience
+          # marketplace.visualstudio.com) is traded for a short-lived Marketplace credential, which
+          # VsixPublisher then uses. Its own -oidc exchange leaves out the api-version the
+          # Marketplace now requires (VsixPub0047, microsoft/vsmarketplace#2310);
+          # madskristensen/publish-marketplace v2.2.2 works around it the same way.
+          $publisher = (Get-Content "marketplace\publishManifest.json" -Raw | ConvertFrom-Json).publisher
+          $request = [System.UriBuilder]::new($env:ACTIONS_ID_TOKEN_REQUEST_URL)
+          $query = @($request.Query.TrimStart('?') -split '&' | Where-Object { $_ -and $_ -notmatch '^audience=' })
+          $request.Query = ($query + 'audience=marketplace.visualstudio.com') -join '&'
+          $oidc = Invoke-RestMethod -Method Get -Uri $request.Uri.AbsoluteUri -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN"; Accept = 'application/json' }
+          if (-not $oidc.value) { throw "GitHub gave no OIDC token: the job needs id-token: write" }
+          Write-Host "::add-mask::$($oidc.value)"
+          $exchange = Invoke-RestMethod -Method Post -Uri 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1' `
+            -Headers @{ Authorization = "FederatedToken $($oidc.value)"; Accept = 'application/json'; 'X-Market-CI-Provider' = 'github-actions' } `
+            -ContentType 'application/json' -Body (@{ publisherName = $publisher } | ConvertTo-Json -Compress)
+          if (-not $exchange.credential) { throw "The Marketplace gave no credential for publisher $publisher: check its Trusted Publishing policy" }
+          Write-Host "::add-mask::$($exchange.credential)"
           & $env:VSIXPUBLISHER publish `
             -payload "artifacts\ShinyClaude.vsix" `
             -publishManifest "marketplace\publishManifest.json" `
-            -oidc
+            -personalAccessToken $exchange.credential
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "Published. The listing verifies for a few minutes before the new version is public: https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
