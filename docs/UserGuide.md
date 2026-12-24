@@ -6,13 +6,15 @@ Shiny Claude puts Claude Code inside Visual Studio as a chat window. You ask in 
 
 ## Getting started
 
-**Open the chat:** in Visual Studio, go to **View ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** and then **L** (see [Keyboard shortcuts](#keyboard-shortcuts)). The first time, it opens as a tab beside Solution Explorer; like any tool window, you can dock it anywhere.
+**Open the chat:** in Visual Studio, go to **Extensions ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** and then **L** (see [Keyboard shortcuts](#keyboard-shortcuts)). The first time, it opens as a tab beside Solution Explorer; like any tool window, you can dock it anywhere.
 
-**Sign in the first time:** if Claude Code isn't signed in on this computer, the chat shows a **No ship's papers** card.
+**Sign in the first time:** if Claude Code isn't signed in on this computer, **Set up AI** opens over the chat. (You can open it any time: **Extensions ▸ Shiny Claude ▸ Set Up AI...**)
 
-1. Pick **Claude subscription** (Pro, Max, Team or Enterprise) or **Anthropic Console** (pay-as-you-go API).
-2. Click **Sign in**. A small terminal opens and your browser asks you to approve.
-3. When the terminal says you're signed in, close it. Every tab uses the same sign-in.
+1. On Claude's card, pick **Claude subscription** (Pro, Max, Team or Enterprise) or **Anthropic Console** (pay per use), and click **Sign in**.
+2. A terminal opens under it and your browser asks you to approve. When you're signed in, the terminal closes by itself.
+3. The card now says who's signed in. Click **Use Claude**. Every tab uses the same sign-in.
+
+To use GitHub Copilot instead, sign in on its card and click **Use GitHub Copilot** (see [GitHub Copilot tabs](#github-copilot-tabs)).
 
 **Which folder does Claude work in?** The folder of the open solution. If the chat opened before the solution finished loading, it moves to the solution folder by itself.
 
@@ -271,7 +273,7 @@ A Claude plan (Pro, Max, Team, Enterprise) has usage limits: one for the current
 
 Click **Fuel** (or open **⚙ ▸ Account**) to see:
 
-- **Ship's papers**: the account Claude Code is signed in with, and its plan.
+- **Ship's papers** (Claude account): the account Claude Code is signed in with, and its plan. **Reauthorize**, beside Claude's **Refresh**, renews the sign-in or changes the account.
 - **Fuel**: a bar for the session and one for the week (some plans also have a week for one model), each with when it resets.
 - **Reserve tank** (Extra usage): when the plan has extra usage, what's been spent past its limits this month, against the monthly cap. That part is billed. On a Team or Enterprise seat the organization's admin turns it on and sets the cap.
 - **Fare so far** (not on Pro or Max): what this tab's conversation has cost, and all tabs together. It's an estimate at list prices, the same number **/cost** shows. A Team or Enterprise seat's organization is billed for what goes past the seat's limits, so it shows there, and with an API key. On Pro and Max nothing is billed per request, so it doesn't.
@@ -282,7 +284,7 @@ Click **Fuel** (or open **⚙ ▸ Account**) to see:
 
 The numbers come from Claude Code with each reply. Right after Visual Studio starts, on Pro and Max the chip shows **5h —** until a tab's first reply brings a reading (or the last one, if its window hasn't reset yet); on a Team or Enterprise seat it shows the session cost until then. **Refresh** asks again. With an API key there are no plan limits, so the chip shows the session cost instead. **⚙ ▸ Account ▸ Fuel gauge** hides the chip and the 90% reminder.
 
-On a **GitHub Copilot tab**, Fuel reads your Copilot plan instead: the share of the month's premium requests used, for example **PR 21%**. **⚙ ▸ Account** has a **GitHub Copilot** block beside Claude's (first when a Copilot tab is in front) with who's signed in, the plan, a premium-requests bar with the date it resets, **Sign in** and **Refresh**. Refresh works with no Copilot tab open.
+On a **GitHub Copilot tab**, Fuel reads your Copilot plan instead: the share of the month's premium requests used, for example **PR 21%**. **⚙ ▸ Account** has a **GitHub Copilot** block beside Claude's (first when a Copilot tab is in front) with who's signed in, the plan, a bar for this month's premium requests with the date they reset, a **Refresh** of its own and **Reauthorize** (**Sign in** when nobody is). Refresh works with no Copilot tab open.
 
 ## Checking and undoing Claude's changes
 
@@ -421,12 +423,14 @@ Any tab can run on **GitHub Copilot** instead of Claude Code, with the same chat
 
 **To switch a tab:** **⋯ ▸ Change engines (Switch to GitHub Copilot)**. The tab starts a fresh conversation on Copilot, keeping its effort and permission settings. The model chip reads **Copilot ·** and the model's name. **⋯ ▸ Change engines (Switch to Claude)** takes it back.
 
+**To open new tabs on Copilot:** **Extensions ▸ Shiny Claude ▸ Set Up AI...**, click **Copilot**, then **Use GitHub Copilot**. From then on **+** and the first tab open on it. The tab in front changes too if nothing has been said in it yet; a conversation under way stays where it is.
+
 **What you need:**
 
 - A **GitHub Copilot plan** (Free, Pro, Pro+, Business or Enterprise).
 - The **GitHub Copilot CLI**, to sign in and for the Engine room: `winget install GitHub.Copilot`.
 - The **.NET 10 runtime**.
-- Sign in once: **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot**, **⚙ ▸ Account ▸ GitHub Copilot ▸ Sign in**, or `copilot login` in a terminal.
+- Sign in once: **Extensions ▸ Shiny Claude ▸ Set Up AI...**, then **Sign in** on Copilot's card (or `copilot login` in a terminal). If the Copilot CLI isn't installed, the card says so and helps you get it.
 
 The first Copilot tab downloads the Copilot runtime from GitHub once (about 100 MB); the tab says so while it does.
 
@@ -434,7 +438,7 @@ The first Copilot tab downloads the Copilot runtime from GitHub once (about 100 
 
 **What's different:**
 
-- **Models:** the model menu lists your Copilot plan's models, which can include Claude, GPT and others. If the model a tab starts with (your standing order, say Opus) isn't on your plan, it starts on the closest Claude model the plan has and tells you which.
+- **Models:** the model menu lists your Copilot plan's models, which can include Claude, GPT and others. A new Copilot tab starts on **Auto**, Copilot's own pick: the model in your standing orders is for Claude tabs. If a model isn't on your plan, the tab runs on the closest Claude model the plan has and tells you which.
 - **Fuel** shows Copilot's premium requests (see [Fuel](#your-account-and-plan-usage-fuel)). Every message to Copilot counts against them.
 - **Ultracode** is Claude Code's, so it isn't offered.
 - **Privacy:** a Copilot tab sends your messages and code to GitHub, under GitHub's terms, not to Anthropic. ⚙ ▸ Privacy's switches are Claude Code's.
@@ -447,8 +451,9 @@ Click **⚙** at the top right. Settings open over the chat, a page at a time: p
 
 ![Settings](screenshots/settings.png "⚙ Ship's systems: the Account page")
 
-- **Account**: who's signed in and the plan's usage limits, or the session cost with an API key (see [Your account and plan usage](#your-account-and-plan-usage-fuel)).
-  - **Sign in again**: switch accounts or renew the sign-in.
+- **Account**:
+  - **Set up AI**: sign in to Claude or GitHub Copilot, and choose which one new tabs open on.
+  - For each AI, who's signed in and the plan's usage limits, or the session cost with an API key (see [Your account and plan usage](#your-account-and-plan-usage-fuel)). **Reauthorize** renews that AI's sign-in or changes its account.
   - **Fuel gauge (Usage chip)**: shows or hides the Fuel chip and the 90% reminder.
 - **Theme**:
   - The theme: Browncoat (warm dark), Alliance (light), Classic (Visual Studio dark) or Blend in (Visual Studio's own colours, see below).
@@ -587,11 +592,16 @@ Pick **Blend in (Follow Visual Studio)** under **⚙ ▸ Theme** and the chat ta
 
 ## Signing in again or switching accounts
 
-Use **View ▸ Shiny Claude ▸ Reauthorize Claude Code** in Visual Studio (or **⚙ ▸ Account ▸ Sign in again**). The chat shows a **New papers** card: pick the account type and click **Sign in**. Your browser asks you to approve, then every tab uses the new sign-in.
+Use **Extensions ▸ Shiny Claude ▸ Set Up AI...** (or **⚙ ▸ Account ▸ Set up AI**). There's a card for each AI, saying who is signed in and on which plan. Click **Reauthorize** beside the one you want to change.
 
-![Signing in again](screenshots/signin.png "New papers: sign in again")
+![Set up AI](screenshots/signin.png "Set up AI: who is signed in to each, and Reauthorize to change accounts")
 
-For GitHub Copilot tabs, use **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot** (or **⚙ ▸ Account ▸ GitHub Copilot ▸ Sign in**). It opens the Copilot CLI's sign-in in a console window; follow it in your browser. When that window closes, ⚙ ▸ Account shows who's signed in.
+- **Claude:** pick the account type and click **Sign in**. A terminal opens under the cards and your browser asks you to approve; then every Claude tab uses the new sign-in.
+- **Copilot:** the Copilot CLI's sign-in opens in a console window; follow it in your browser. When that window closes, the card shows who's signed in, and every Copilot tab uses it.
+
+A tab that's still working finishes first, then goes over to the new sign-in.
+
+**Use Claude** or **Use GitHub Copilot** at the bottom chooses what new tabs open on. **Not now** closes it and changes nothing there; a new sign-in stays.
 
 ## When something goes wrong
 
@@ -602,9 +612,9 @@ For GitHub Copilot tabs, use **View ▸ Shiny Claude ▸ Reauthorize GitHub Copi
 | **Cortex is jammed** on the pill | Claude Code can't get through to Claude and keeps retrying by itself. Wait, or press **■ Full stop**. |
 | **✗ Crash landing · turn failed** under a reply | The red error above it says why. Send your message again (or `/compact` first, if the conversation got too long). |
 | **That message is too big to send** | Attach fewer or smaller pictures; the message goes back in the box. |
-| **Not signed in / authentication errors** | **View ▸ Shiny Claude ▸ Reauthorize Claude Code**, or **Reauthorize GitHub Copilot** on a Copilot tab. |
-| **The chat is frozen or blank** | **View ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\, B** (works even when the chat itself won't respond). |
-| **The chat keeps crashing** | The chat came back on its own three times in two minutes, so it's staying down. Click **Reboot the ship (Try again)** under the message, or use **View ▸ Shiny Claude ▸ Restart**. |
+| **Not signed in / authentication errors** | **Extensions ▸ Shiny Claude ▸ Set Up AI...**, then **Sign in** or **Reauthorize** beside the AI the tab runs on. |
+| **The chat is frozen or blank** | **Extensions ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\, B** (works even when the chat itself won't respond). |
+| **The chat keeps crashing** | The chat came back on its own three times in two minutes, so it's staying down. Click **Reboot the ship (Try again)** under the message, or use **Extensions ▸ Shiny Claude ▸ Restart**. |
 | **Still working the problem…** when you close Visual Studio | A tab is still answering, or has background jobs. Closing stops them; **No** keeps Visual Studio open. |
 | **A file link says it can't find the file** | The file may be outside the tab's folder; open it yourself or ask Claude for the full path. |
 
@@ -649,9 +659,9 @@ These work anywhere in Visual Studio. Press **Ctrl+\\**, then the letter (with *
 
 | Keys | What they do |
 |---|---|
-| **Ctrl+\\, L** | Open the chat (**View ▸ Shiny Claude ▸ Launch**) |
+| **Ctrl+\\, L** | Open the chat (**Extensions ▸ Shiny Claude ▸ Launch**) |
 | **Ctrl+\\, F** | Add the file you're in, and the selected lines, to your message (**File location + selection**) |
-| **Ctrl+\\, B** | Hard restart, for when the chat hangs (**View ▸ Shiny Claude ▸ Restart**). If Claude is still working in a tab, it asks first. |
+| **Ctrl+\\, B** | Hard restart, for when the chat hangs (**Extensions ▸ Shiny Claude ▸ Restart**). If Claude is still working in a tab, it asks first. |
 
 **Ctrl+\\** starts Visual Studio's own window keys too (**Ctrl+\\, E** opens the Error List). To change these, go to **Tools ▸ Options ▸ Environment ▸ Keyboard** and search for **ShinyClaude**.
 

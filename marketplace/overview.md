@@ -74,8 +74,10 @@ happens to be a joy to fly. (And no, the theme never gets in the way of the work
 ## Getting started
 
 Install, open the ShinyClaude pane, pick a working folder, and start talking to Claude.
-The Engine Room — slash commands and the full TUI — is one click away. To fly a tab on
-GitHub Copilot instead, sign in once with `copilot login`, then pick ⋯ ▸ Change engines.
+The Engine Room — slash commands and the full TUI — is one click away. To use
+GitHub Copilot instead, choose **Extensions ▸ Shiny Claude ▸ Set Up AI...**, sign in on
+Copilot's card and click **Use GitHub Copilot**. To switch a single tab, pick ⋯ ▸ Change
+engines.
 
 ## Support, docs and privacy
 

@@ -116,13 +116,13 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
    - **Marketplace:** search for **ShinyClaude** in **Extensions ▸ Manage Extensions**, or use the
      [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS)
      page. Visual Studio keeps it updated for you.
-2. Open a solution, then **View ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** then **L**.
-3. If Claude Code isn't signed in on this computer, choose your account type on the
-   **No ship's papers** card and click **Sign in**.
+2. Open a solution, then **Extensions ▸ Shiny Claude ▸ Launch**, or press **Ctrl+\\** then **L**.
+3. If Claude Code isn't signed in on this computer, **Set up AI** opens over the chat. Choose
+   your account type on Claude's card and click **Sign in**.
 4. Type what you want and press **Enter**. Claude works in the open solution's folder.
-5. *(Optional)* To fly a tab on GitHub Copilot: sign in once with
-   **View ▸ Shiny Claude ▸ Reauthorize GitHub Copilot** (or `copilot login` in a terminal),
-   then pick **⋯ ▸ Change engines** in that tab.
+5. *(Optional)* To use GitHub Copilot: choose **Extensions ▸ Shiny Claude ▸ Set Up AI...**,
+   sign in on Copilot's card and click **Use GitHub Copilot**. To switch a single tab, pick
+   **⋯ ▸ Change engines** in it.
 
 ## Documentation
 
@@ -174,7 +174,7 @@ No. The labels are themed but every control says what it does, and you can switc
 the *Classic* theme or follow Visual Studio's own light or dark theme.
 
 **The chat is frozen or blank. What now?**
-Use **View ▸ Shiny Claude ▸ Restart**, or press **Ctrl+\\** then **B**, which works even
+Use **Extensions ▸ Shiny Claude ▸ Restart**, or press **Ctrl+\\** then **B**, which works even
 when the chat itself won't respond. More fixes are in
 [When something goes wrong](docs/UserGuide.md#when-something-goes-wrong).
 

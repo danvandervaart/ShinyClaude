@@ -4,6 +4,21 @@ What's new in each release of ShinyClaude. Download any release from the
 [Releases](../../releases) page, or get updates through the
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS).
 
+## 1.0.45 — 24 December 2026
+
+- **The Shiny Claude menu is under Extensions.** It moved from **View** to
+  **Extensions ▸ Shiny Claude**, where Visual Studio keeps the menus of its extensions. The
+  keyboard shortcuts are the same.
+- **Set Up AI, one place for both AIs.** **Extensions ▸ Shiny Claude ▸ Set Up AI...** shows
+  Claude and GitHub Copilot side by side: whether each is signed in, on which account and plan,
+  with **Sign in** or **Reauthorize** beside it. Pick the one new tabs should use. It replaces
+  the two Reauthorize commands in the menu and the sign-in card in the chat.
+- **Changing accounts is gentler.** Tabs that are busy finish what they're doing before they go
+  over to the new account, and cancelling a sign-in restarts nothing.
+- **Fuel panel:** GitHub Copilot's premium requests are shown as the monthly figure they are, and
+  each AI has its own Refresh and Reauthorize.
+- **A new logo:** the ship in the bowler hat now carries a chat bubble.
+
 ## 1.0.44 — 22 December 2026
 
 A big one: everything Anthropic's own Claude Code extension for VS Code can do that ShinyClaude

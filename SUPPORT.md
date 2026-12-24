@@ -13,8 +13,8 @@ especially these sections:
 
 | Problem | Try |
 |---|---|
-| The chat is frozen or blank | **View ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\** then **B** |
-| Not signed in, or authentication errors | **View ▸ Shiny Claude ▸ Reauthorize** |
+| The chat is frozen or blank | **Extensions ▸ Shiny Claude ▸ Restart**, or **Ctrl+\\** then **B** |
+| Not signed in, or authentication errors | **Extensions ▸ Shiny Claude ▸ Set Up AI...**, then **Sign in** or **Reauthorize** |
 | Claude stopped mid-task (*Dead in the water*) | Send your next message; it starts again |
 | The conversation got too long | Type `/compact`, then send your message again |
 
