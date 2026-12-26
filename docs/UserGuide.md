@@ -16,6 +16,8 @@ Shiny Claude puts Claude Code inside Visual Studio as a chat window. You ask in 
 
 To use GitHub Copilot instead, sign in on its card and click **Use GitHub Copilot** (see [GitHub Copilot tabs](#github-copilot-tabs)).
 
+**Is it on?** The first line of **Extensions ▸ Shiny Claude** says so for the AI your new tabs open on: a green dot and **AI is on: Claude Code**, or an amber one and **Sign in to Claude Code** or **Claude Code is not installed**. Click it to open **Set up AI**.
+
 **Which folder does Claude work in?** The folder of the open solution. If the chat opened before the solution finished loading, it moves to the solution folder by itself.
 
 ## A quick tour
@@ -484,7 +486,8 @@ Click **⚙** at the top right. Settings open over the chat, a page at a time: p
   - **New tabs start with**: the model, effort, Ultracode and permissions, with **Reset all** (see [Model, effort and permissions](#model-effort-and-permissions)).
   - **Cargo bays (Extra folders)**: folders outside the solution that Claude may work in (see below).
 - **MCP servers**: the MCP servers of the tab in front, with Reconnect and on/off switches (see below).
-- **About**:
+- **About** (also **Extensions ▸ Shiny Claude ▸ About Shiny Claude**):
+  - Your version of Shiny Claude, with **Copy**, and **Open** for what's new, this guide, the third-party notices and the web site.
   - **Claude Code**: the installed version. **Update** installs the newest one: every tab's Claude (side questions too) pauses until the update terminal closes and carries on with your next message.
   - **Mechanic's log (Diagnostics)**: **Copy** puts the chat's recent diagnostics on the clipboard, for a bug report (see [Reporting a problem](#reporting-a-problem)).
 

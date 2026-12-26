@@ -4,6 +4,18 @@ What's new in each release of ShinyClaude. Download any release from the
 [Releases](../../releases) page, or get updates through the
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Keep-Flying.ShinyClaudeVS).
 
+## 1.0.47 — 25 December 2026
+
+- **See at once whether the AI is on.** The first line of **Extensions ▸ Shiny Claude** says how the
+  AI you chose for new tabs is doing: on, signed out or not installed, with a green, amber or grey dot
+  in front. Click it to open Set Up AI.
+- **About Shiny Claude** is in the menu and under ⚙: the version, What's new, the user guide, the
+  third-party notices and the web site.
+
+## 1.0.46 — 24 December 2026
+
+- **The menu has the new logo too**, sharp at 100, 150 and 200% scaling.
+
 ## 1.0.45 — 24 December 2026
 
 - **The Shiny Claude menu is under Extensions.** It moved from **View** to
@@ -18,6 +30,18 @@ What's new in each release of ShinyClaude. Download any release from the
 - **Fuel panel:** GitHub Copilot's premium requests are shown as the monthly figure they are, and
   each AI has its own Refresh and Reauthorize.
 - **A new logo:** the ship in the bowler hat now carries a chat bubble.
+- **New Copilot tabs start on Auto,** Copilot's own pick. The default model you set for new tabs is
+  meant for Claude, and is often not on a Copilot plan or costs several premium requests a message.
+  Ultracode is Claude Code's too: it's off on a Copilot tab, and follows your default again when the
+  tab goes back to Claude.
+
+### Fixes
+
+- Claude Code or the GitHub Copilot CLI, installed while Visual Studio is open, is found without
+  restarting Visual Studio.
+- Signing in to Claude, or updating Claude Code, from a Copilot tab runs Claude Code's program, not
+  Copilot's.
+- An error reading the Copilot plan leaves out only the plan; you still see who is signed in.
 
 ## 1.0.44 — 22 December 2026
 

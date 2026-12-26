@@ -27,7 +27,7 @@ parallel sessions as you can juggle. It's all dressed head to toe in a loving
 **Firefly / Serenity** theme.
 
 ShinyClaude drives the Claude Code CLI you already use, so your account, models,
-settings, `CLAUDE.md` files and MCP servers all carry over. **New in 1.0.42:** any tab
+settings, `CLAUDE.md` files and MCP servers all carry over. Any tab
 can run on **GitHub Copilot** instead, with the same chat. See the [Changelog](CHANGELOG.md).
 
 > This repository is ShinyClaude's public home: downloads, the user guide, release
@@ -63,6 +63,7 @@ can run on **GitHub Copilot** instead, with the same chat. See the [Changelog](C
 | **Agents and workflows in view** | The duty roster shows Claude's task list, and helper agents report in as a convoy you can follow. |
 | **Plan usage at a glance** | *Hold* shows how full the conversation is and *Fuel* shows your plan's limits. |
 | **GitHub Copilot as a second engine** | Switch any tab to GitHub Copilot (⋯ ▸ Change engines) and keep the same chat: tool cards, permission prompts, Hold, Fuel (premium requests), Old jobs, the Engine Room and the VS tools. Your Copilot plan's models fill the model menu. |
+| **Set Up AI, in one place** | Claude and GitHub Copilot side by side: who is signed in, on which plan, and which one new tabs open on. The first line of **Extensions ▸ Shiny Claude** shows whether the AI is on. |
 | **Tell your tabs apart** | Each tab has its own colour, and the message box shows the colour, name and engine of the tab you're typing to. Too many tabs to fit? The strip becomes one dropdown. |
 | **Change it before it lands** | Edit a proposed change in Visual Studio's diff viewer and Allow writes your version, or keep and reject each change of an edit right on the prompt. Comment on a plan line by line. Review every changed file in one card. |
 | **Rich replies** | Mermaid diagrams and LaTeX maths drawn in the reply. Copy a whole reply, bookmark the ones you need again, select text to quote it or ask about it. |
@@ -140,6 +141,7 @@ More pictures of every part of the chat are in the [User Guide](https://danvande
 | [Settings](docs/UserGuide.md#settings) · [Keyboard shortcuts](docs/UserGuide.md#keyboard-shortcuts) | Themes, privacy, MCP servers, folders and every shortcut. |
 | [When something goes wrong](docs/UserGuide.md#when-something-goes-wrong) | What each warning means and what to do about it. |
 | [Changelog](CHANGELOG.md) | What's new in each release. |
+| [`releases/ShinyClaude.vsix`](releases/ShinyClaude.vsix) | The newest build, 1.0.47. |
 | [Third-party notices](THIRD-PARTY-NOTICES.md) | Open-source components bundled in the extension. |
 
 ## FAQ
